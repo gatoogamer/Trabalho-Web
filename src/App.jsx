@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import * as tf from '@tensorflow/tfjs';
 import * as handpose from '@tensorflow-models/handpose';
 import * as blazeface from '@tensorflow-models/blazeface';
@@ -119,15 +119,42 @@ function App() {
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, videoWidth, videoHeight);
 
+    ctx.save();
+    ctx.translate(videoWidth, 0);
+    ctx.scale(-1, 1);
+
     drawZones(ctx);
     drawFaces(faces, ctx);
     drawHand(hand, ctx);
+    ctx.restore();
+  };
+
+  //Timer
+  const [segundos, setSegundos] = useState(0);
+  const [ativo, setAtivo] = useState(false);
+
+  useEffect(() => {
+    if (!ativo) return;
+
+    const intervalo = setInterval(() => {
+      setSegundos((s) => s + 1);
+    }, 1000);
+
+    // para o intervalo ao pausar ou sair da página
+    return () => clearInterval(intervalo);
+  }, [ativo]);
+
+  const reiniciar = () => {
+    setAtivo(false);
+    setSegundos(0);
   };
 
   return (
     <div className="App">
       <header className="App-header">
+
         <Webcam
+          mirrored={true}
           ref={webcamRef}
           videoConstraints={{ width: 640, height: 480, facingMode: 'user' }}
           style={{
@@ -137,7 +164,7 @@ function App() {
             left: 0,
             right: 0,
             textAlign: 'center',
-            zIndex: 9,
+            zIndex: 10,
             width: 640,
             height: 480,
           }}
@@ -156,7 +183,18 @@ function App() {
             height: 480,
           }}
         />
+
+        <div style={{ position: 'absolute', marginTop: 550, marginLeft: 20, zIndex: 10 }}>
+          <h2>
+            {segundos} segundos
+          </h2>
+          <button onClick={() => setAtivo(!ativo)}>
+            {ativo ? 'Pausar' : 'Iniciar'}
+          </button>
+          <button onClick={reiniciar}>Reiniciar</button>
+        </div>
       </header>
+
     </div>
   );
 }
