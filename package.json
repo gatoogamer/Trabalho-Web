@@ -10,11 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-        "@tensorflow-models/handpose": "^0.1.0",
-    "@tensorflow/tfjs": "^4.21.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-    
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

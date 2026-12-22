@@ -6,16 +6,16 @@ function HowToPlay() {
     return (<>
         <div style={{ maxWidth: 600, margin: '0 auto', padding: 16, lineHeight: 1.6 }}>
             <h1>Como Jogar</h1>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero.</p>
+            <p>Usar a mao para arrastar os elementos do meteorologicos para os respetivos locais corretos</p>
 
             <h2>Objetivo</h2>
-            <p>Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+            <p>colocar os elementos meteorologicos na sua posição correta</p>
 
             <h2>Como Jogar</h2>
             <ol>
-                <li>Lorem ipsum dolor sit amet.</li>
-                <li>Consectetur adipiscing elit sed do eiusmod.</li>
-                <li>Ut enim ad minim veniam, quis nostrud.</li>
+                <li>Usar a mao para arrastar</li>
+                <li>colocar os elementos na sua posição correta</li>
+                <li>nao deixar os elementos cairem</li>
             </ol>
 
             <h2>Pontuação</h2>
@@ -26,7 +26,7 @@ function HowToPlay() {
             </ul>
 
             <h2>Como Ganhar</h2>
-            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+            <p>colocar o maximo de elemestos nas posiçoes corretas sem errar</p>
         </div>
     </>
     );
