@@ -26,7 +26,7 @@ function HowToPlay() {
             </ul>
 
             <h2>Como Ganhar</h2>
-            <p>colocar o maximo de elemestos nas posiçoes corretas sem errar</p>
+            <p>colocar o maximo de elementos nas posiçoes corretas sem errar</p>
         </div>
     </>
     );
