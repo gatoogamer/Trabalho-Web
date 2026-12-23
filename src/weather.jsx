@@ -56,10 +56,16 @@ export async function carregarWeather() {
       .filter((elemento) => elemento.emoji !== null);
 
     return elementos.length > 0 ? elementos : ELEMENTOS_DEMO;
+
   } catch (erro) {
     console.error('Erro a carregar weather:', erro);
     return ELEMENTOS_DEMO;
   }
+}
+
+// Gera números aleatórios dentro de um intervalo.
+function aleatorio(min, max) {
+  return Math.random() * (max - min) + min;
 }
 
 export function criarWeather(elementos) {
@@ -70,22 +76,91 @@ export function criarWeather(elementos) {
     velocidade: 1.5 + Math.random() * 2,
     tamanho: 30 + Math.random() * 15
   }));
+  // Cria entre 10 e 20 elementos no jogo.
+  const quantidade = Math.floor(aleatorio(4, 9));
+
+  return Array.from({ length: quantidade }, () => {
+    // Escolhe aleatoriamente um fenómeno meteorológico.
+    const elemento = elementos[
+      Math.floor(Math.random() * elementos.length)
+    ];
+
+    return {
+      ...elemento,
+
+      // Posição aleatória.
+      x: aleatorio(20, 620),
+      y: -Math.random() * 150,
+
+      // Velocidade diferente para cada elemento.
+      velocidade: aleatorio(1, 5),
+
+      // Tamanhos diferentes.
+      tamanho: aleatorio(20, 55),
+
+      // Movimento lateral aleatório.
+      movimentoLateral: aleatorio(-2, 2),
+
+      // Oscilação.
+      oscilacao: aleatorio(0, Math.PI * 2),
+      intensidade: aleatorio(0.5, 2),
+
+      // Cada elemento tem uma trajetória diferente.
+      tipoMovimento: Math.floor(aleatorio(0, 3))
+    };
+  });
 }
 
 export function desenharWeather(ctx, elementos, largura, altura) {
   elementos.forEach((elemento) => {
     elemento.y += elemento.velocidade;
 
+    // Diferentes tipos de movimento.
+    if (elemento.tipoMovimento === 0) {
+      // Cai a direito.
+      elemento.x += elemento.movimentoLateral;
+
+    } else if (elemento.tipoMovimento === 1) {
+      // Cai com movimento ondulado.
+      elemento.oscilacao += 0.05;
+      elemento.x += Math.sin(elemento.oscilacao) * elemento.intensidade;
+
+    } else {
+      // Cai na diagonal.
+      elemento.x += elemento.movimentoLateral * 1.5;
+    }
+
+    // Desenha o elemento.
     ctx.save();
     ctx.font = `${elemento.tamanho}px Arial`;
     ctx.textAlign = 'center';
     ctx.fillText(elemento.emoji, elemento.x, elemento.y);
     ctx.restore();
 
-    // Quando chega ao fundo, volta ao início.
-    if (elemento.y > altura + 40) {
-      elemento.y = -40;
-      elemento.x = Math.random() * (largura - 60) + 30;
+    // Se sair do ecrã, volta a aparecer numa posição aleatória.
+    if (
+      elemento.y > altura + 50 ||
+      elemento.x < -50 ||
+      elemento.x > largura + 50
+    ) {
+      const novosElementos = elementos;
+
+      elemento.y = aleatorio(-250, -30);
+      elemento.x = aleatorio(20, largura - 20);
+      elemento.velocidade = aleatorio(1, 5);
+      elemento.tamanho = aleatorio(20, 55);
+      elemento.movimentoLateral = aleatorio(-2, 2);
+      elemento.oscilacao = aleatorio(0, Math.PI * 2);
+      elemento.intensidade = aleatorio(0.5, 1);
+      elemento.tipoMovimento = Math.floor(aleatorio(0, 3));
+
+      // Também pode mudar o fenómeno meteorológico.
+      const novo = novosElementos[
+        Math.floor(Math.random() * novosElementos.length)
+      ];
+
+      elemento.nome = novo.nome;
+      elemento.emoji = novo.emoji;
     }
   });
 }
