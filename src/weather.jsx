@@ -66,7 +66,7 @@ export function criarWeather(elementos) {
   return elementos.map((elemento) => ({
     ...elemento,
     x: Math.random() * 580 + 30,
-    y: -Math.random() * 1500,
+    y: -Math.random() * 150,
     velocidade: 1.5 + Math.random() * 2,
     tamanho: 30 + Math.random() * 15
   }));

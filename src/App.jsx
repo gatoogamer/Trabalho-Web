@@ -15,14 +15,15 @@ import {
 } from './weather';
 
 function App() {
+  // Referências para a webcam e o canvas
   const webcamRef = useRef(null);
+  // Referência para o canvas onde será desenhado o jogo
   const canvasRef = useRef(null);
-
   // Referência dos elementos meteorológicos
   const weatherRef = useRef([]);
 
   // Carregar os elementos meteorológicos da API
-  useEffect(() => {
+  /*useEffect(() => {
     let cancelado = false;
 
     async function iniciarWeather() {
@@ -39,13 +40,24 @@ function App() {
     return () => {
       cancelado = true;
     };
-  }, []);
+  }, []);*/
 
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
     let intervalId;
     let isMounted = true;
     let isDetecting = false;
+
+    let cancelado = false;
+
+    async function iniciarWeather() {
+      const elementos = await carregarWeather();
+
+      if (!cancelado) {
+        weatherRef.current = criarWeather(elementos);
+        console.log('Weather carregado:', elementos);
+      }
+    }
 
     const runModels = async () => {
       try {
@@ -80,8 +92,11 @@ function App() {
     };
 
     runModels();
+    iniciarWeather();
+    //setTimerAtivo(!timer_ativo);
 
     return () => {
+      cancelado = true;
       isMounted = false;
 
       if (intervalId) {
@@ -90,36 +105,83 @@ function App() {
     };
   }, []);
 
+  // timer
+  const [segundos, setSegundos] = useState(0);
+  const [timer_ativo, setTimerAtivo] = useState(false);
+
+  useEffect(() => {
+    if (!timer_ativo) return;
+
+    const intervalo = setInterval(() => {
+      setSegundos((s) => s + 1);
+    }, 1000);
+
+    if (segundos >= 60) {
+      clearInterval(intervalo);
+      setTimerAtivo(false);
+      reiniciar();
+    }
+
+    return () => clearInterval(intervalo);
+  }, [timer_ativo]);
+
+  // Reiniciar o temporizador
+  const reiniciar = () => {
+    setTimerAtivo(false);
+    setSegundos(0);
+  };
+
+  let red_square;
+  let pink_square;
+  let purple_square;
+  let blue_square;
+  let green_square;
+  let black_square;
+  let orange_square;
+
+  const [quadrados, setQuadrados] = useState(false);
+  const [mao, setMao] = useState(false);
+
+
   // Desenhar as casas coloridas
   const drawZones = (ctx) => {
     ctx.save();
     ctx.lineWidth = 4;
+    ctx.font = '30px Arial';
 
     // Lado esquerdo
     ctx.strokeStyle = 'red';
-    ctx.strokeRect(23, 80, 100, 100);
+    red_square = ctx.strokeRect(23, 80, 100, 100);
+    ctx.fillText('🌧️', 58, 130);
 
     ctx.strokeStyle = 'pink';
-    ctx.strokeRect(23, 190, 100, 100);
+    pink_square = ctx.strokeRect(23, 190, 100, 100);
+    ctx.fillText('❄️', 58, 240);
 
     ctx.strokeStyle = 'purple';
-    ctx.strokeRect(23, 300, 100, 100);
+    purple_square = ctx.strokeRect(23, 300, 100, 100);
+    ctx.fillText('🌬️', 58, 350);
 
     // Lado direito
     ctx.strokeStyle = 'blue';
-    ctx.strokeRect(500, 80, 100, 100);
+    blue_square = ctx.strokeRect(500, 80, 100, 100);
+    ctx.fillText('⛈️', 535, 130);
 
     ctx.strokeStyle = 'green';
-    ctx.strokeRect(500, 190, 100, 100);
+    green_square = ctx.strokeRect(500, 190, 100, 100);
+    ctx.fillText('🌫️', 535, 240);
 
     ctx.strokeStyle = 'black';
-    ctx.strokeRect(500, 300, 100, 100);
+    black_square = ctx.strokeRect(500, 300, 100, 100);
+    ctx.fillText('☀️', 535, 350);
 
     // Retângulo extra em baixo
     ctx.strokeStyle = 'orange';
-    ctx.strokeRect(170, 350, 300, 100);
+    orange_square = ctx.strokeRect(170, 350, 300, 100);
+    ctx.fillText('🌊', 305, 400);
 
     ctx.restore();
+    setQuadrados(true);
   };
 
   // Desenhar as caras detetadas
@@ -145,7 +207,9 @@ function App() {
     });
 
     ctx.restore();
+    setMao(true);
   };
+
 
   // Deteção da mão, cara e desenho do jogo
   const detect = async (handNet, faceNet) => {
@@ -197,26 +261,11 @@ function App() {
     );
 
     ctx.restore();
-  };
-
-  // timer
-  const [segundos, setSegundos] = useState(0);
-  const [ativo, setAtivo] = useState(false);
-
-  useEffect(() => {
-    if (!ativo) return;
-
-    const intervalo = setInterval(() => {
-      setSegundos((s) => s + 1);
-    }, 1000);
-
-    return () => clearInterval(intervalo);
-  }, [ativo]);
-
-  // Reiniciar o temporizador
-  const reiniciar = () => {
-    setAtivo(false);
-    setSegundos(0);
+    if (!quadrados || !mao) {
+    console.log('Quadrados desenhados:', quadrados);
+    console.log('Mão desenhada:', mao);
+    setTimerAtivo(!timer_ativo);
+  }
   };
 
   return (
@@ -268,16 +317,8 @@ function App() {
           }}
         >
           <h2>
-            {segundos} segundos
+            {60 - segundos} segundos restantes
           </h2>
-
-          <button onClick={() => setAtivo(!ativo)}>
-            {ativo ? 'Pausar' : 'Iniciar'}
-          </button>
-
-          <button onClick={reiniciar}>
-            Reiniciar
-          </button>
         </div>
 
       </header>

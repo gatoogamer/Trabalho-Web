@@ -20,9 +20,9 @@ function HowToPlay() {
 
             <h2>Pontuação</h2>
             <ul>
-                <li><strong>Lorem:</strong> 10 points</li>
-                <li><strong>Ipsum:</strong> 25 points</li>
-                <li><strong>Dolor:</strong> -5 points</li>
+                <li><strong>Elemento 1:</strong> 10 points</li>
+                <li><strong>Elemento 2:</strong> 25 points</li>
+                <li><strong>Elemento 3:</strong> -5 points</li>
             </ul>
 
             <h2>Como Ganhar</h2>

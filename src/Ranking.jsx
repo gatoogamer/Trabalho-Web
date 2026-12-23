@@ -4,9 +4,9 @@ import './Ranking.css';
 export default function Ranking() {
 
     const [jogadores, setJogadores] = useState([
-        { id: 1, nome: 'Ana', pontos: 850 },
-        { id: 2, nome: 'Antonio Costa', pontos: 1200 },
-        { id: 3, nome: 'Beatriz', pontos: 950 },
+        { id: 1, nome: 'Ana', pontos: 850, data: '09/05/2023' },
+        { id: 2, nome: 'Antonio Costa', pontos: 1200, data: '10/05/2023' },
+        { id: 3, nome: 'Beatriz', pontos: 950, data: '11/05/2023' },
     ]);
 
     const [nome, setNome] = useState('');
@@ -20,9 +20,10 @@ export default function Ranking() {
         }
 
         const novoJogador = {
-            id: Date.now(),
+            id: jogadores.length + 1,
             nome: nome.trim(),
             pontos: Number(pontos),
+            data: Date.now(), // Adiciona a data atual 
         };
 
         setJogadores([...jogadores, novoJogador]);
@@ -65,6 +66,7 @@ export default function Ranking() {
                         </span>
 
                         <strong>{jogador.pontos} pts</strong>
+                        <strong>{new Date(jogador.data).toLocaleDateString()}</strong>
                     </div>
                 ))}
             </div>
