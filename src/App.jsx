@@ -105,6 +105,9 @@ function App() {
     };
   }, []);
 
+  //pontuação
+  const [pontuacao, setPontuacao] = useState(0);
+
   // timer
   const [segundos, setSegundos] = useState(0);
   const [timer_ativo, setTimerAtivo] = useState(false);
@@ -143,7 +146,7 @@ function App() {
   const [mao, setMao] = useState(false);
 
 
-  // Desenhar as casas coloridas
+  // Desenhar os quadrados coloridos
   const drawZones = (ctx) => {
     ctx.save();
     ctx.lineWidth = 4;
@@ -254,19 +257,31 @@ function App() {
 
     // Desenhar os elementos meteorológicos a cair
     desenharWeather(
-      ctx,
+        ctx,
       weatherRef.current,
-      videoWidth,
-      videoHeight
-    );
+        videoWidth,
+        videoHeight
+      );
 
     ctx.restore();
     if (!quadrados || !mao) {
-    console.log('Quadrados desenhados:', quadrados);
-    console.log('Mão desenhada:', mao);
-    setTimerAtivo(!timer_ativo);
-  }
+      console.log('Quadrados desenhados:', !quadrados);
+      console.log('Mão desenhada:', !mao);
+      setTimerAtivo(!timer_ativo);
+    }
+
   };
+
+  /*if (segundos % 2 === 0 && segundos !== 0 && i_w_flag) {
+    setIWeather((prev) => prev + 1);
+    console.log('Índice do clima:', i_weather);
+    desenharWeather(
+      canvasRef.current.getContext('2d'),
+      weatherRef.current[i_weather],
+      webcamRef.current.video.videoWidth,
+      webcamRef.current.video.videoHeight
+    );
+  }*/
 
   return (
     <div className="App">
@@ -318,6 +333,9 @@ function App() {
         >
           <h2>
             {60 - segundos} segundos restantes
+          </h2>
+          <h2>
+            Pontuação: {pontuacao * 10} pontos
           </h2>
         </div>
 
