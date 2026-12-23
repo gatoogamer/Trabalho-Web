@@ -38,20 +38,20 @@ export async function carregarWeather() {
 
     const elementos = avisos
       .filter((aviso) => {
-      const inicio = new Date(aviso.startTime).getTime();
-      const fim = new Date(aviso.endTime).getTime();
+        const inicio = new Date(aviso.startTime).getTime();
+        const fim = new Date(aviso.endTime).getTime();
 
-      return (
-        Number.isFinite(inicio) &&
-        Number.isFinite(fim) &&
-        agora >= inicio &&
-        agora <= fim &&
-        aviso.awarenessLevelID !== 'green'
-      );
+        return (
+          Number.isFinite(inicio) &&
+          Number.isFinite(fim) &&
+          agora >= inicio &&
+          agora <= fim &&
+          aviso.awarenessLevelID !== 'green'
+        );
       })
       .map((aviso) => ({
-      nome: aviso.awarenessTypeName,
-      emoji: obterEmoji(aviso.awarenessTypeName)
+        nome: aviso.awarenessTypeName,
+        emoji: obterEmoji(aviso.awarenessTypeName)
       }))
       .filter((elemento) => elemento.emoji !== null);
 
@@ -69,13 +69,6 @@ function aleatorio(min, max) {
 }
 
 export function criarWeather(elementos) {
-  return elementos.map((elemento) => ({
-    ...elemento,
-    x: Math.random() * 377 + 123,
-    y: -Math.random() * 150,
-    velocidade: 1.5 + Math.random() * 2,
-    tamanho: 30 + Math.random() * 15
-  }));
   // Cria entre 10 e 20 elementos no jogo.
   const quantidade = Math.floor(aleatorio(4, 9));
 

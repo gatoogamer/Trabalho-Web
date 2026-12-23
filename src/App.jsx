@@ -257,19 +257,18 @@ function App() {
 
     // Desenhar os elementos meteorológicos a cair
     desenharWeather(
-        ctx,
+      ctx,
       weatherRef.current,
-        videoWidth,
-        videoHeight
-      );
+      videoWidth,
+      videoHeight
+    );
 
     ctx.restore();
     if (!quadrados || !mao) {
-      console.log('Quadrados desenhados:', !quadrados);
-      console.log('Mão desenhada:', !mao);
-      setTimerAtivo(!timer_ativo);
-    }
-
+    console.log('Quadrados desenhados:', quadrados);
+    console.log('Mão desenhada:', mao);
+    setTimerAtivo(!timer_ativo);
+  }
   };
 
   /*if (segundos % 2 === 0 && segundos !== 0 && i_w_flag) {
