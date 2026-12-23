@@ -1,52 +1,96 @@
+
 import React, { useRef, useEffect, useState } from 'react';
 import * as tf from '@tensorflow/tfjs';
 import * as handpose from '@tensorflow-models/handpose';
 import * as blazeface from '@tensorflow-models/blazeface';
 import Webcam from 'react-webcam';
 
-
 import './App.css';
 import { drawHand } from './utilities';
 
-
+import {
+  carregarWeather,
+  criarWeather,
+  desenharWeather
+} from './weather';
 
 function App() {
   const webcamRef = useRef(null);
   const canvasRef = useRef(null);
 
+  // Referência dos elementos meteorológicos
+  const weatherRef = useRef([]);
+
+  // Carregar os elementos meteorológicos da API
+  useEffect(() => {
+    let cancelado = false;
+
+    async function iniciarWeather() {
+      const elementos = await carregarWeather();
+
+      if (!cancelado) {
+        weatherRef.current = criarWeather(elementos);
+        console.log('Weather carregado:', elementos);
+      }
+    }
+
+    iniciarWeather();
+
+    return () => {
+      cancelado = true;
+    };
+  }, []);
+
+  // Carregar os modelos de inteligência artificial
   useEffect(() => {
     let intervalId;
     let isMounted = true;
     let isDetecting = false;
 
     const runModels = async () => {
-      const [handNet, faceNet] = await Promise.all([
-        handpose.load(),
-        blazeface.load(),
-      ]);
+      try {
+        await tf.ready();
 
-      if (!isMounted) return;
-      console.log('Handpose and BlazeFace models loaded.');
+        const [handNet, faceNet] = await Promise.all([
+          handpose.load(),
+          blazeface.load(),
+        ]);
 
-      intervalId = setInterval(async () => {
-        if (!isMounted || isDetecting) return;
-        isDetecting = true;
-        try {
-          await detect(handNet, faceNet);
-        } finally {
-          isDetecting = false;
-        }
-      }, 120);
+        if (!isMounted) return;
+
+        console.log('Handpose and BlazeFace models loaded.');
+
+        intervalId = setInterval(async () => {
+          if (!isMounted || isDetecting) return;
+
+          isDetecting = true;
+
+          try {
+            await detect(handNet, faceNet);
+          } catch (erro) {
+            console.error('Erro na deteção:', erro);
+          } finally {
+            isDetecting = false;
+          }
+        }, 120);
+
+      } catch (erro) {
+        console.error('Erro ao carregar modelos:', erro);
+      }
     };
 
     runModels();
 
     return () => {
       isMounted = false;
-      if (intervalId) clearInterval(intervalId);
+
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
     };
   }, []);
 
+  // Desenhar as casas coloridas
   const drawZones = (ctx) => {
     ctx.save();
     ctx.lineWidth = 4;
@@ -78,13 +122,16 @@ function App() {
     ctx.restore();
   };
 
+  // Desenhar as caras detetadas
   const drawFaces = (predictions, ctx) => {
     if (!predictions || predictions.length === 0) return;
 
     ctx.save();
+
     predictions.forEach((pred) => {
       const [x, y] = pred.topLeft;
       const [x2, y2] = pred.bottomRight;
+
       const width = x2 - x;
       const height = y2 - y;
 
@@ -96,9 +143,11 @@ function App() {
       ctx.font = '14px sans-serif';
       ctx.fillText('Face', x, Math.max(16, y - 6));
     });
+
     ctx.restore();
   };
 
+  // Deteção da mão, cara e desenho do jogo
   const detect = async (handNet, faceNet) => {
     const video = webcamRef.current?.video;
     const canvas = canvasRef.current;
@@ -108,8 +157,13 @@ function App() {
     const videoWidth = video.videoWidth;
     const videoHeight = video.videoHeight;
 
-    if (canvas.width !== videoWidth) canvas.width = videoWidth;
-    if (canvas.height !== videoHeight) canvas.height = videoHeight;
+    if (canvas.width !== videoWidth) {
+      canvas.width = videoWidth;
+    }
+
+    if (canvas.height !== videoHeight) {
+      canvas.height = videoHeight;
+    }
 
     const [hand, faces] = await Promise.all([
       handNet.estimateHands(video),
@@ -117,19 +171,35 @@ function App() {
     ]);
 
     const ctx = canvas.getContext('2d');
+
     ctx.clearRect(0, 0, videoWidth, videoHeight);
 
+    // Espelhar o desenho para acompanhar a webcam
     ctx.save();
     ctx.translate(videoWidth, 0);
     ctx.scale(-1, 1);
 
+    // Desenhar as casas
     drawZones(ctx);
+
+    // Desenhar as caras
     drawFaces(faces, ctx);
+
+    // Desenhar as mãos
     drawHand(hand, ctx);
+
+    // Desenhar os elementos meteorológicos a cair
+    desenharWeather(
+      ctx,
+      weatherRef.current,
+      videoWidth,
+      videoHeight
+    );
+
     ctx.restore();
   };
 
-  //Timer
+  // timer
   const [segundos, setSegundos] = useState(0);
   const [ativo, setAtivo] = useState(false);
 
@@ -140,10 +210,10 @@ function App() {
       setSegundos((s) => s + 1);
     }, 1000);
 
-    // para o intervalo ao pausar ou sair da página
     return () => clearInterval(intervalo);
   }, [ativo]);
 
+  // Reiniciar o temporizador
   const reiniciar = () => {
     setAtivo(false);
     setSegundos(0);
@@ -156,7 +226,11 @@ function App() {
         <Webcam
           mirrored={true}
           ref={webcamRef}
-          videoConstraints={{ width: 640, height: 480, facingMode: 'user' }}
+          videoConstraints={{
+            width: 640,
+            height: 480,
+            facingMode: 'user'
+          }}
           style={{
             position: 'absolute',
             marginLeft: 'auto',
@@ -169,6 +243,7 @@ function App() {
             height: 480,
           }}
         />
+
         <canvas
           ref={canvasRef}
           style={{
@@ -184,17 +259,28 @@ function App() {
           }}
         />
 
-        <div style={{ position: 'absolute', marginTop: 550, marginLeft: 20, zIndex: 10 }}>
+        <div
+          style={{
+            position: 'absolute',
+            marginTop: 550,
+            marginLeft: 20,
+            zIndex: 10
+          }}
+        >
           <h2>
             {segundos} segundos
           </h2>
+
           <button onClick={() => setAtivo(!ativo)}>
             {ativo ? 'Pausar' : 'Iniciar'}
           </button>
-          <button onClick={reiniciar}>Reiniciar</button>
-        </div>
-      </header>
 
+          <button onClick={reiniciar}>
+            Reiniciar
+          </button>
+        </div>
+
+      </header>
     </div>
   );
 }
