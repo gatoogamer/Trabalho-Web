@@ -273,6 +273,7 @@ function App() {
       console.log('Quadrados desenhados:', quadrados);
       console.log('Mão desenhada:', mao);
       setTimerAtivo(!timer_ativo);
+      document.getElementById('erro_api_msg').style.display = 'none'
     }
   };
 
@@ -290,6 +291,19 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
+
+        <h2 id="erro_api_msg"
+          className='erro_api_msg'>
+          Sem conexão à API
+        </h2>
+
+        <section id="dots-container" class="dots-container">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </section>
 
         <Webcam
           mirrored={true}
@@ -344,7 +358,7 @@ function App() {
         </div>
 
       </header>
-    </div>
+    </div >
   );
 }
 
