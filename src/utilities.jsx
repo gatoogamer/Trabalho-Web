@@ -31,6 +31,9 @@ const style = {
 };
 
 export const drawHand = (predictions, ctx) => {
+    const points = [];
+
+
     if (predictions.length > 0) {
         predictions.forEach((prediction) => {
             const landmarks = prediction.landmarks;
@@ -61,6 +64,8 @@ export const drawHand = (predictions, ctx) => {
             for (let i = 0; i < landmarks.length; i++) {
                 const x = landmarks[i][0];
                 const y = landmarks[i][1];
+                points.push({ x, y });
+
                 ctx.beginPath();
                 ctx.arc(x, y, style[i]["size"], 0, 3 * Math.PI);
                 ctx.fillStyle = style[i]['color'];
@@ -68,4 +73,5 @@ export const drawHand = (predictions, ctx) => {
             }
         });
     }
+    return points;
 };

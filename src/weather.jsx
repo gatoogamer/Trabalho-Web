@@ -131,7 +131,7 @@ export function desenharWeather(ctx, elementos, largura, altura) {
     ctx.restore();
 
     // Se sair do ecrã, volta a aparecer numa posição aleatória.
-    if (
+    /*if (
       elemento.y > altura + 50 ||
       elemento.x < -50 ||
       elemento.x > largura + 50
@@ -154,6 +154,12 @@ export function desenharWeather(ctx, elementos, largura, altura) {
 
       elemento.nome = novo.nome;
       elemento.emoji = novo.emoji;
+    }*/
+    if(elemento.y> altura + elemento.tamanho)elemento.y= -Math.random() * 150
+
+    if(elemento.x>=largura || elemento.x<=0){
+      elemento.movimentoLateral = -elemento.movimentoLateral
     }
+
   });
 }

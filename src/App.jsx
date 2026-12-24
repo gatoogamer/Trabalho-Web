@@ -93,7 +93,6 @@ function App() {
 
     runModels();
     iniciarWeather();
-    //setTimerAtivo(!timer_ativo);
 
     return () => {
       cancelado = true;
@@ -117,6 +116,7 @@ function App() {
 
     const intervalo = setInterval(() => {
       setSegundos((s) => s + 1);
+      setPontuacao((p) => p + 1);
     }, 1000);
 
     if (segundos >= 60) {
@@ -253,7 +253,12 @@ function App() {
     drawFaces(faces, ctx);
 
     // Desenhar as mãos
-    drawHand(hand, ctx);
+    const points = drawHand(hand, ctx);
+    console.log(points)
+
+    if (points.length > 0) {
+      console.log(points[0].x); // wrist
+    }
 
     // Desenhar os elementos meteorológicos a cair
     desenharWeather(
@@ -265,10 +270,10 @@ function App() {
 
     ctx.restore();
     if (!quadrados || !mao) {
-    console.log('Quadrados desenhados:', quadrados);
-    console.log('Mão desenhada:', mao);
-    setTimerAtivo(!timer_ativo);
-  }
+      console.log('Quadrados desenhados:', quadrados);
+      console.log('Mão desenhada:', mao);
+      setTimerAtivo(!timer_ativo);
+    }
   };
 
   /*if (segundos % 2 === 0 && segundos !== 0 && i_w_flag) {
