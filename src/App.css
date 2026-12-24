@@ -29,17 +29,18 @@
 }
 
 .erro_api_msg {
-  position: 'absolute';
-  margin-left: 'auto';
-  margin-right: 'auto';
+  z-index: 11;
+  display: none;
+  margin-left: auto;
+  margin-right: auto;
   left: 0;
   right: 0;
   text-align: 'center';
-  z-index: 11;
 }
 
 /* From Uiverse.io by adamgiebl */ 
 .dots-container {
+  z-index: 11;
   display: flex;
   align-items: center;
   justify-content: center;

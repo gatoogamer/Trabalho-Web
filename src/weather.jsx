@@ -157,7 +157,7 @@ export function desenharWeather(ctx, elementos, largura, altura) {
     }*/
     if(elemento.y> altura + elemento.tamanho)elemento.y= -Math.random() * 150
 
-    if(elemento.x>=largura || elemento.x<=0){
+    if(elemento.x>=largura || (elemento.x + elemento.tamanho)<=0){
       elemento.movimentoLateral = -elemento.movimentoLateral
     }
 

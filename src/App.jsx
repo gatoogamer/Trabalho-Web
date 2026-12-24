@@ -53,10 +53,13 @@ function App() {
     async function iniciarWeather() {
       const elementos = await carregarWeather();
 
+      if (!(elementos.length >= 0)) document.getElementById('erro_api_msg').style.display = 'flex'
+
       if (!cancelado) {
         weatherRef.current = criarWeather(elementos);
         console.log('Weather carregado:', elementos);
       }
+
     }
 
     const runModels = async () => {
@@ -116,7 +119,6 @@ function App() {
 
     const intervalo = setInterval(() => {
       setSegundos((s) => s + 1);
-      setPontuacao((p) => p + 1);
     }, 1000);
 
     if (segundos >= 60) {
@@ -134,17 +136,8 @@ function App() {
     setSegundos(0);
   };
 
-  let red_square;
-  let pink_square;
-  let purple_square;
-  let blue_square;
-  let green_square;
-  let black_square;
-  let orange_square;
-
   const [quadrados, setQuadrados] = useState(false);
   const [mao, setMao] = useState(false);
-
 
   // Desenhar os quadrados coloridos
   const drawZones = (ctx) => {
@@ -154,33 +147,33 @@ function App() {
 
     // Lado esquerdo
     ctx.strokeStyle = 'red';
-    red_square = ctx.strokeRect(23, 80, 100, 100);
+    ctx.strokeRect(23, 80, 100, 100);
     ctx.fillText('🌧️', 58, 130);
 
     ctx.strokeStyle = 'pink';
-    pink_square = ctx.strokeRect(23, 190, 100, 100);
+    ctx.strokeRect(23, 190, 100, 100);
     ctx.fillText('❄️', 58, 240);
 
     ctx.strokeStyle = 'purple';
-    purple_square = ctx.strokeRect(23, 300, 100, 100);
+    ctx.strokeRect(23, 300, 100, 100);
     ctx.fillText('🌬️', 58, 350);
 
     // Lado direito
     ctx.strokeStyle = 'blue';
-    blue_square = ctx.strokeRect(500, 80, 100, 100);
+    ctx.strokeRect(500, 80, 100, 100);
     ctx.fillText('⛈️', 535, 130);
 
     ctx.strokeStyle = 'green';
-    green_square = ctx.strokeRect(500, 190, 100, 100);
+    ctx.strokeRect(500, 190, 100, 100);
     ctx.fillText('🌫️', 535, 240);
 
     ctx.strokeStyle = 'black';
-    black_square = ctx.strokeRect(500, 300, 100, 100);
+    ctx.strokeRect(500, 300, 100, 100);
     ctx.fillText('☀️', 535, 350);
 
     // Retângulo extra em baixo
     ctx.strokeStyle = 'orange';
-    orange_square = ctx.strokeRect(170, 350, 300, 100);
+    ctx.strokeRect(170, 350, 300, 100);
     ctx.fillText('🌊', 305, 400);
 
     ctx.restore();
@@ -213,6 +206,7 @@ function App() {
     setMao(true);
   };
 
+  let m_points
 
   // Deteção da mão, cara e desenho do jogo
   const detect = async (handNet, faceNet) => {
@@ -253,11 +247,15 @@ function App() {
     drawFaces(faces, ctx);
 
     // Desenhar as mãos
-    const points = drawHand(hand, ctx);
-    console.log(points)
+    m_points = drawHand(hand, ctx);
+    console.log(m_points)
 
-    if (points.length > 0) {
-      console.log(points[0].x); // wrist
+    if (m_points.length > 0) {
+        console.log("wrist X:" + m_points[0].x); // wrist
+
+      if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
+        setPontuacao((p) => p + 1);
+      }
     }
 
     // Desenhar os elementos meteorológicos a cair
@@ -273,20 +271,9 @@ function App() {
       console.log('Quadrados desenhados:', quadrados);
       console.log('Mão desenhada:', mao);
       setTimerAtivo(!timer_ativo);
-      document.getElementById('erro_api_msg').style.display = 'none'
+      document.getElementById('dots-container').style.display = 'none'
     }
   };
-
-  /*if (segundos % 2 === 0 && segundos !== 0 && i_w_flag) {
-    setIWeather((prev) => prev + 1);
-    console.log('Índice do clima:', i_weather);
-    desenharWeather(
-      canvasRef.current.getContext('2d'),
-      weatherRef.current[i_weather],
-      webcamRef.current.video.videoWidth,
-      webcamRef.current.video.videoHeight
-    );
-  }*/
 
   return (
     <div className="App">

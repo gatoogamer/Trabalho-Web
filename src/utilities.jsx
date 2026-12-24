@@ -33,7 +33,6 @@ const style = {
 export const drawHand = (predictions, ctx) => {
     const points = [];
 
-
     if (predictions.length > 0) {
         predictions.forEach((prediction) => {
             const landmarks = prediction.landmarks;
