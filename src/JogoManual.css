@@ -1,0 +1,108 @@
+
+.manual-page {
+  min-height: 100vh;
+  background: #eaf3ff;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: #24334a;
+}
+
+.manual-header h2 {
+  margin-bottom: 15px;
+}
+
+.manual-info {
+  margin: 15px auto;
+}
+
+.manual-info h2 {
+  font-size: 22px;
+  margin: 8px;
+}
+
+.manual-board {
+  position: relative;
+  width: 640px;
+  height: 480px;
+  max-width: 100%;
+  margin: 20px auto;
+  background: white;
+  border: none;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Zonas iguais ao modo de câmara */
+.zona-manual {
+  position: absolute;
+  box-sizing: border-box;
+  border: 4px solid;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Peças que caem */
+.peca-manual {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.peca-manual:active {
+  cursor: grabbing;
+}
+
+.peca-manual.agarrada {
+  filter: drop-shadow(0 0 5px #2475e8);
+  cursor: grabbing;
+}
+
+.manual-controls button,
+.manual-voltar {
+  border: none;
+  border-radius: 10px;
+  background: #2475e8;
+  color: white;
+  padding: 12px 25px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.manual-instrucoes {
+  margin-top: 15px;
+  color: #52657d;
+}
+
+.fim-jogo {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  max-width: 350px;
+  margin: 15px auto;
+}
+
+@media (max-width: 680px) {
+  .manual-board {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 640 / 480;
+  }
+
+  .zona-manual {
+    transform-origin: top left;
+  }
+}
