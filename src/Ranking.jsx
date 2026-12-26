@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import './Ranking.css';
 
 export default function Ranking() {
+    let score = localStorage.getItem("Score");
+
+    if (!(score >= 0)) { score = 0 }
 
     const [jogadores, setJogadores] = useState([
         { id: 1, nome: 'Ana', pontos: 850, data: '09/05/2023' },
@@ -10,25 +13,28 @@ export default function Ranking() {
     ]);
 
     const [nome, setNome] = useState('');
-    const [pontos, setPontos] = useState('');
+    //const [pontos, setPontos] = useState('');
 
     const adicionarJogador = (e) => {
         e.preventDefault();
 
-        if (!nome.trim() || pontos === '' || Number(pontos) < 0) {
+        if (!nome.trim() || score === '' || Number(score) < 0) {
             return;
         }
 
         const novoJogador = {
             id: jogadores.length + 1,
             nome: nome.trim(),
-            pontos: Number(pontos),
-            data: Date.now(), // Adiciona a data atual 
+            pontos: Number(score),
+            data: Date.now(),
         };
 
         setJogadores([...jogadores, novoJogador]);
+        localStorage.setItem("Jogador",novoJogador.nome)
         setNome('');
-        setPontos('');
+        localStorage.setItem("Score",0)
+        localStorage.setItem("Jogador",'')
+
     };
 
     const rankingOrdenado = [...jogadores].sort(
@@ -84,15 +90,18 @@ export default function Ranking() {
                     onChange={(e) => setNome(e.target.value)}
                     required
                 />
+                <h3>
+                    {score}
+                </h3>
 
-                <input
+                {/*<input
                     type="number"
                     placeholder="Pontuação"
                     value={pontos}
                     onChange={(e) => setPontos(e.target.value)}
                     min="0"
                     required
-                />
+                />*/}
 
                 <button type="submit">
                     Adicionar jogador

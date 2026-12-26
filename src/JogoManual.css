@@ -11,6 +11,8 @@
 
 .manual-header h2 {
   margin-bottom: 15px;
+  color: #24334a;
+
 }
 
 .manual-info {
@@ -20,6 +22,7 @@
 .manual-info h2 {
   font-size: 22px;
   margin: 8px;
+  color: #24334a;
 }
 
 .manual-board {

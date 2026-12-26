@@ -4,8 +4,8 @@ import * as tf from '@tensorflow/tfjs';
 import * as handpose from '@tensorflow-models/handpose';
 import * as blazeface from '@tensorflow-models/blazeface';
 import Webcam from 'react-webcam';
-//import { useNavigate } from "react-router";
 
+//import { useNavigate } from "react-router";
 
 import './App.css';
 import { drawHand } from './utilities';
@@ -21,6 +21,15 @@ function App() {
   const webcamRef = useRef(null);// Referências para a webcam e o canvas
   const canvasRef = useRef(null);// Referência para o canvas onde será desenhado o jogo
   const weatherRef = useRef([]);// Referência dos elementos meteorológicos
+
+
+  const [score, setScore] = useState(0);//pontuação
+  const [segundos, setSegundos] = useState(60);//timer
+  const [timer_ativo, setTimerAtivo] = useState(false);
+  const [carregado, setCarregado] = useState(false);// verifica se carrego
+  const [quadrados, setQuadrados] = useState(false);
+  const [mao, setMao] = useState(false);
+
 
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
@@ -90,16 +99,6 @@ function App() {
     };
   }, []);
 
-  //pontuação
-  const [pontuacao, setPontuacao] = useState(0);
-
-  // timer
-  const [segundos, setSegundos] = useState(60);
-  const [timer_ativo, setTimerAtivo] = useState(false);
-
-  //
-  const [carregado, setCarregado] = useState(false);
-
   useEffect(() => {
     if (!timer_ativo) return;
 
@@ -107,7 +106,6 @@ function App() {
       setSegundos(s => {
         if (s <= 1) {
           setTimerAtivo(false);
-          arrastadoRef.current = null;
           return 0;
         }
 
@@ -119,6 +117,8 @@ function App() {
       clearInterval(intervalo);
       setTimerAtivo(false);
       document.getElementById('reiniciar').style.display = 'block'
+      localStorage.setItem("Score", score);
+
     }
 
     return () => clearInterval(intervalo);
@@ -126,13 +126,10 @@ function App() {
 
   // Reiniciar o temporizador
   const reiniciar = () => {
-    setPontuacao(0);
+    setScore(0);
     setSegundos(60);
     setTimerAtivo(true);
   };
-
-  const [quadrados, setQuadrados] = useState(false);
-  const [mao, setMao] = useState(false);
 
   // Desenhar os quadrados coloridos
   const drawZones = (ctx) => {
@@ -286,11 +283,11 @@ function App() {
         });
       }
 
-      /*if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
+      if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
         if ((80 < (m_points[0].y) && (m_points[0].y) < 180) ||
           (190 < (m_points[0].y) && (m_points[0].y) < 290) ||
           (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
-          setPontuacao((p) => p + 10);
+          setScore((p) => p + 10);
         }
       }
       else
@@ -298,9 +295,9 @@ function App() {
           if ((80 < (m_points[0].y) && (m_points[0].y) < 180) ||
             (190 < (m_points[0].y) && (m_points[0].y) < 290) ||
             (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
-            setPontuacao((p) => p + 10);
+            setScore((p) => p + 10);
           }
-        }*/
+        }
     }
 
     ctx.restore();
@@ -377,7 +374,7 @@ function App() {
             {segundos} segundos restantes
           </h2>
           <h2>
-            Pontuação: {pontuacao} pontos
+            Pontuação: {score} pontos
           </h2>
           <button className='reiniciar'
             id='reiniciar'
