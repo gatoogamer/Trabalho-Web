@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router';
 import App from './App.jsx';
 import Ranking from './Ranking.jsx';
+import JogoManual from './JogoManual.jsx';
 
 function HowToPlay() {
     return (<>
@@ -38,12 +39,14 @@ export default function Home() {
             <nav>
                 <Link to="/">Home</Link> |{" "}
                 <Link to="/app">App</Link> |{" "}
+                <Link to="/JogoManual">JogoManual</Link> |{" "}
                 <Link to="/ranking">Ranking</Link>
             </nav>
 
             <Routes>
                 <Route path="/" element={<HowToPlay />} />
                 <Route path="/app" element={<App />} />
+                <Route path="/JogoManual" element={<JogoManual />} />
                 <Route path="/ranking" element={<Ranking />} />
             </Routes>
         </BrowserRouter>
