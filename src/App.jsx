@@ -32,12 +32,13 @@ function App() {
 
     async function iniciarWeather() {
       const elementos = await carregarWeather();
-      
-      if (!(elementos.length >= 0)){document.getElementById('erro_api_msg').style.display = 'flex'}
-      
+
+      if (!(elementos.length >= 0)) { document.getElementById('erro_api_msg').style.display = 'flex' }
+
       if (!cancelado) {
         console.log('Weather carregado:', elementos);
         weatherRef.current = criarWeather(elementos);
+        //console.log('ele ', weatherRef.current)
       }
 
       setCarregado(true);
@@ -105,7 +106,7 @@ function App() {
     const intervalo = setInterval(() => {
       setSegundos(s => {
         if (s <= 1) {
-          setAtivo(false);
+          setTimerAtivo(false);
           arrastadoRef.current = null;
           return 0;
         }
@@ -117,6 +118,7 @@ function App() {
     if (segundos == 0) {
       clearInterval(intervalo);
       setTimerAtivo(false);
+      document.getElementById('reiniciar').style.display = 'block'
     }
 
     return () => clearInterval(intervalo);
@@ -204,7 +206,11 @@ function App() {
     navigate("/"); // go to Home
   }*/
 
-  let m_points
+  let m_points = []
+  /*const x_W_Coord = weatherRef.current.map(element => element.x);
+  const y_W_Coord = weatherRef.current.map(element => element.y);
+  const s_W_Coord = weatherRef.current.map(element => element.tamanho)
+  console.log("w coodenadas: " + x_W_Coord[0] + ";" + y_W_Coord[0] + ";" + s_W_Coord[0])*/
 
   // Deteção da mão, cara e desenho do jogo
   const detect = async (handNet, faceNet) => {
@@ -248,10 +254,39 @@ function App() {
     m_points = drawHand(hand, ctx);
     console.log(m_points)
 
-    if (m_points.length > 0) {
-      console.log("wrist X:" + m_points[0].x); // wrist
+    // Desenhar os elementos meteorológicos a cair
+    desenharWeather(
+      ctx,
+      weatherRef.current,
+      videoWidth,
+      videoHeight
+    );
 
-      if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
+    if (m_points.length > 0) {
+      const ponto = m_points[0]; // pulso
+      //console.log("wrist X:" + m_points[0].x); 
+
+      if (ponto) {
+        weatherRef.current.forEach((element) => {
+          const size = element.tamanho
+
+          const sobre =
+            element.x < ponto.x && ponto.x < element.x + size &&
+            element.y < ponto.y && ponto.y < element.y + size;
+
+          if (sobre) {
+            element.agarrado = true;
+          }
+
+          // quando iguala segue a mão
+          if (element.agarrado) {
+            element.x = ponto.x - size / 2;
+            element.y = ponto.y - size / 2;
+          }
+        });
+      }
+
+      /*if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
         if ((80 < (m_points[0].y) && (m_points[0].y) < 180) ||
           (190 < (m_points[0].y) && (m_points[0].y) < 290) ||
           (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
@@ -265,16 +300,8 @@ function App() {
             (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
             setPontuacao((p) => p + 10);
           }
-        }
+        }*/
     }
-
-    // Desenhar os elementos meteorológicos a cair
-    desenharWeather(
-      ctx,
-      weatherRef.current,
-      videoWidth,
-      videoHeight
-    );
 
     ctx.restore();
     if (!quadrados || !mao) {
@@ -294,12 +321,12 @@ function App() {
           Sem conexão à API
         </h2>
 
-        <section id="dots-container" class="dots-container">
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
-          <div class="dot"></div>
+        <section id="dots-container" className="dots-container">
+          <div className="dot"></div>
+          <div className="dot"></div>
+          <div className="dot"></div>
+          <div className="dot"></div>
+          <div className="dot"></div>
         </section>
 
         <Webcam
@@ -352,6 +379,11 @@ function App() {
           <h2>
             Pontuação: {pontuacao} pontos
           </h2>
+          <button className='reiniciar'
+            id='reiniciar'
+            onClick={reiniciar}>
+            Reiniciar
+          </button>
         </div>
 
       </header>

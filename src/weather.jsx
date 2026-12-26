@@ -69,8 +69,9 @@ function aleatorio(min, max) {
 }
 
 export function criarWeather(elementos) {
+
   // Cria entre 3 e 9 elementos no jogo.
-  const quantidade = Math.floor(aleatorio(3,9));
+  const quantidade = Math.floor(aleatorio(3, 9));
 
   return Array.from({ length: quantidade }, () => {
     // Escolhe aleatoriamente um fenómeno meteorológico.
@@ -82,7 +83,7 @@ export function criarWeather(elementos) {
       ...elemento,
 
       // Posição aleatória.
-      x: aleatorio(20, 620),
+      x: aleatorio(123, 500),
       y: -Math.random() * 150,
 
       // Velocidade diferente para cada elemento.
@@ -99,14 +100,19 @@ export function criarWeather(elementos) {
       intensidade: aleatorio(0.5, 2),
 
       // Cada elemento tem uma trajetória diferente.
-      tipoMovimento: Math.floor(aleatorio(0, 3))
+      tipoMovimento: Math.floor(aleatorio(0, 3)),
+      
+      // Começa sem estar agarrado
+      agarrado: false
     };
   });
+
 }
 
 export function desenharWeather(ctx, elementos, largura, altura) {
+
   elementos.forEach((elemento) => {
-    elemento.y += elemento.velocidade;
+    if(!elemento.agarrado){elemento.y += elemento.velocidade;}
 
     // Diferentes tipos de movimento.
     if (elemento.tipoMovimento === 0) {
@@ -155,9 +161,9 @@ export function desenharWeather(ctx, elementos, largura, altura) {
       elemento.nome = novo.nome;
       elemento.emoji = novo.emoji;
     }*/
-    if(elemento.y> altura + elemento.tamanho)elemento.y= -Math.random() * 150
+    if (elemento.y > altura + elemento.tamanho) elemento.y = -Math.random() * 150
 
-    if(elemento.x>=largura || (elemento.x + elemento.tamanho)<=0){
+    if (elemento.x >= largura || (elemento.x + elemento.tamanho) <= 0) {
       elemento.movimentoLateral = -elemento.movimentoLateral
     }
 

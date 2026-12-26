@@ -38,7 +38,19 @@
   text-align: 'center';
 }
 
-/* From Uiverse.io by adamgiebl */ 
+.reiniciar {
+  display: none;
+  border: none;
+  border-radius: 10px;
+  background: #2475e8;
+  color: white;
+  padding: 12px 25px;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* From Uiverse.io by adamgiebl */
 .dots-container {
   z-index: 11;
   display: flex;
