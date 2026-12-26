@@ -70,7 +70,7 @@ function aleatorio(min, max) {
 
 export function criarWeather(elementos) {
   // Cria entre 10 e 20 elementos no jogo.
-  const quantidade = Math.floor(aleatorio(4, 9));
+  const quantidade = Math.floor(aleatorio(10,20));
 
   return Array.from({ length: quantidade }, () => {
     // Escolhe aleatoriamente um fenómeno meteorológico.

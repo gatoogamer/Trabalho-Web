@@ -4,6 +4,8 @@ import * as tf from '@tensorflow/tfjs';
 import * as handpose from '@tensorflow-models/handpose';
 import * as blazeface from '@tensorflow-models/blazeface';
 import Webcam from 'react-webcam';
+import { useNavigate } from "react-router";
+
 
 import './App.css';
 import { drawHand } from './utilities';
@@ -205,6 +207,11 @@ function App() {
     ctx.restore();
     setMao(true);
   };
+  const navigate = useNavigate();
+
+  if (segundos == 60) {
+    navigate("/"); // go to Home
+  }
 
   let m_points
 
@@ -251,7 +258,7 @@ function App() {
     console.log(m_points)
 
     if (m_points.length > 0) {
-        console.log("wrist X:" + m_points[0].x); // wrist
+      console.log("wrist X:" + m_points[0].x); // wrist
 
       if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
         setPontuacao((p) => p + 1);
