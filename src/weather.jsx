@@ -46,7 +46,7 @@ export async function carregarWeather() {
           Number.isFinite(fim) &&
           agora >= inicio &&
           agora <= fim &&
-          aviso.awarenessLevelID !== 'green'
+          aviso.awarenessLevelID === 'green'
         );
       })
       .map((aviso) => ({
@@ -69,8 +69,8 @@ function aleatorio(min, max) {
 }
 
 export function criarWeather(elementos) {
-  // Cria entre 10 e 20 elementos no jogo.
-  const quantidade = Math.floor(aleatorio(10,20));
+  // Cria entre 3 e 9 elementos no jogo.
+  const quantidade = Math.floor(aleatorio(3,9));
 
   return Array.from({ length: quantidade }, () => {
     // Escolhe aleatoriamente um fenómeno meteorológico.

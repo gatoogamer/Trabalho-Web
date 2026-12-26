@@ -4,7 +4,7 @@ import * as tf from '@tensorflow/tfjs';
 import * as handpose from '@tensorflow-models/handpose';
 import * as blazeface from '@tensorflow-models/blazeface';
 import Webcam from 'react-webcam';
-import { useNavigate } from "react-router";
+//import { useNavigate } from "react-router";
 
 
 import './App.css';
@@ -17,32 +17,10 @@ import {
 } from './weather';
 
 function App() {
-  // Referências para a webcam e o canvas
-  const webcamRef = useRef(null);
-  // Referência para o canvas onde será desenhado o jogo
-  const canvasRef = useRef(null);
-  // Referência dos elementos meteorológicos
-  const weatherRef = useRef([]);
 
-  // Carregar os elementos meteorológicos da API
-  /*useEffect(() => {
-    let cancelado = false;
-
-    async function iniciarWeather() {
-      const elementos = await carregarWeather();
-
-      if (!cancelado) {
-        weatherRef.current = criarWeather(elementos);
-        console.log('Weather carregado:', elementos);
-      }
-    }
-
-    iniciarWeather();
-
-    return () => {
-      cancelado = true;
-    };
-  }, []);*/
+  const webcamRef = useRef(null);// Referências para a webcam e o canvas
+  const canvasRef = useRef(null);// Referência para o canvas onde será desenhado o jogo
+  const weatherRef = useRef([]);// Referência dos elementos meteorológicos
 
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
@@ -54,13 +32,15 @@ function App() {
 
     async function iniciarWeather() {
       const elementos = await carregarWeather();
-
-      if (!(elementos.length >= 0)) document.getElementById('erro_api_msg').style.display = 'flex'
-
+      
+      if (!(elementos.length >= 0)){document.getElementById('erro_api_msg').style.display = 'flex'}
+      
       if (!cancelado) {
-        weatherRef.current = criarWeather(elementos);
         console.log('Weather carregado:', elementos);
+        weatherRef.current = criarWeather(elementos);
       }
+
+      setCarregado(true);
 
     }
 
@@ -113,20 +93,30 @@ function App() {
   const [pontuacao, setPontuacao] = useState(0);
 
   // timer
-  const [segundos, setSegundos] = useState(0);
+  const [segundos, setSegundos] = useState(60);
   const [timer_ativo, setTimerAtivo] = useState(false);
+
+  //
+  const [carregado, setCarregado] = useState(false);
 
   useEffect(() => {
     if (!timer_ativo) return;
 
     const intervalo = setInterval(() => {
-      setSegundos((s) => s + 1);
+      setSegundos(s => {
+        if (s <= 1) {
+          setAtivo(false);
+          arrastadoRef.current = null;
+          return 0;
+        }
+
+        return s - 1;
+      });
     }, 1000);
 
-    if (segundos >= 60) {
+    if (segundos == 0) {
       clearInterval(intervalo);
       setTimerAtivo(false);
-      reiniciar();
     }
 
     return () => clearInterval(intervalo);
@@ -134,8 +124,9 @@ function App() {
 
   // Reiniciar o temporizador
   const reiniciar = () => {
-    setTimerAtivo(false);
-    setSegundos(0);
+    setPontuacao(0);
+    setSegundos(60);
+    setTimerAtivo(true);
   };
 
   const [quadrados, setQuadrados] = useState(false);
@@ -207,11 +198,11 @@ function App() {
     ctx.restore();
     setMao(true);
   };
-  const navigate = useNavigate();
+  /*const navigate = useNavigate();
 
   if (segundos == 60) {
     navigate("/"); // go to Home
-  }
+  }*/
 
   let m_points
 
@@ -261,8 +252,20 @@ function App() {
       console.log("wrist X:" + m_points[0].x); // wrist
 
       if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
-        setPontuacao((p) => p + 1);
+        if ((80 < (m_points[0].y) && (m_points[0].y) < 180) ||
+          (190 < (m_points[0].y) && (m_points[0].y) < 290) ||
+          (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
+          setPontuacao((p) => p + 10);
+        }
       }
+      else
+        if (500 < (m_points[0].x) && (m_points[0].x) < 599) {
+          if ((80 < (m_points[0].y) && (m_points[0].y) < 180) ||
+            (190 < (m_points[0].y) && (m_points[0].y) < 290) ||
+            (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
+            setPontuacao((p) => p + 10);
+          }
+        }
     }
 
     // Desenhar os elementos meteorológicos a cair
@@ -344,10 +347,10 @@ function App() {
           }}
         >
           <h2>
-            {60 - segundos} segundos restantes
+            {segundos} segundos restantes
           </h2>
           <h2>
-            Pontuação: {pontuacao * 10} pontos
+            Pontuação: {pontuacao} pontos
           </h2>
         </div>
 

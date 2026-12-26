@@ -38,7 +38,7 @@ export default function Home() {
         <BrowserRouter>
             <nav>
                 <Link to="/">Home</Link> |{" "}
-                <Link to="/app">App</Link> |{" "}
+                <Link to="/app">JogoCamera</Link> |{" "}
                 <Link to="/JogoManual">JogoManual</Link> |{" "}
                 <Link to="/ranking">Ranking</Link>
             </nav>

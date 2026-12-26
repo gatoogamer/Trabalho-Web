@@ -10,14 +10,9 @@ const ZONAS = [
   { nome: 'Trovoada', emoji: '⛈️', x: 500, y: 80, cor: 'blue' },
   { nome: 'Nevoeiro', emoji: '🌫️', x: 500, y: 190, cor: 'green' },
   { nome: 'Calor', emoji: '☀️', x: 500, y: 300, cor: 'black' },
-  {
-    nome: 'Agitação marítima',
-    emoji: '🌊',
-    x: 170,
-    y: 350,
-    cor: 'orange',
-    largura: 300,
-    altura: 100
+  {nome: 'Agitação marítima',emoji: '🌊',x: 170,y: 350,cor: 'orange'
+    // ,largura: 300,
+    // altura: 100
   }
 ];
 
@@ -187,6 +182,22 @@ function JogoManual() {
               })
             )
           ]);
+        }
+        else if(elemento.emoji !== zona.emoji){
+          setPontuacao(p => p - 10);
+
+          atualizarElementos([
+            ...elementosRef.current.filter(
+              e => e.id !== elemento.id
+            ),
+            ...criarWeather(dadosWeatherRef.current).slice(0, 1).map(
+              novaPeca => ({
+                ...novaPeca,
+                id: nextId.current++
+              })
+            )
+          ]);
+
         }
 
         return;
