@@ -118,6 +118,7 @@ function App() {
       setTimerAtivo(false);
       document.getElementById('reiniciar').style.display = 'block'
       localStorage.setItem("Score", score);
+      localStorage.setItem("Modo", "Camara");
 
     }
 

@@ -127,24 +127,31 @@ function JogoManual() {
     return () => clearInterval(intervalo);
   }, [ativo]);
 
-  // Temporizador
-  useEffect(() => {
-    if (!ativo) return;
 
-    const intervalo = setInterval(() => {
-      setSegundos(s => {
-        if (s <= 1) {
-          setAtivo(false);
-          arrastadoRef.current = null;
-          return 0;
-        }
+// Temporizador
+useEffect(() => {
+  if (!ativo) return;
 
-        return s - 1;
-      });
-    }, 1000);
+  const intervalo = setInterval(() => {
+    setSegundos(s => {
+      if (s <= 1) {
+        setAtivo(false);
+        arrastadoRef.current = null;
 
-    return () => clearInterval(intervalo);
-  }, [ativo]);
+        // Guardar a pontuação final
+        localStorage.setItem("Score", pontuacao);
+localStorage.setItem("Modo", "Manual");
+
+        return 0;
+      }
+
+      return s - 1;
+    });
+  }, 1000);
+
+  return () => clearInterval(intervalo);
+}, [ativo, pontuacao]);
+
 
   // Iniciar ou reiniciar o jogo
   function reiniciar() {

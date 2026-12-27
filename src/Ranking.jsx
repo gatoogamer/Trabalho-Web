@@ -1,8 +1,10 @@
+
 import React, { useState } from 'react';
 import './Ranking.css';
 
 export default function Ranking() {
     let score = localStorage.getItem("Score");
+    let modo = localStorage.getItem("Modo") || "Não identificado";
 
     const [jogadores, setJogadores] = useState([]);
     const [nome, setNome] = useState('');
@@ -34,6 +36,7 @@ export default function Ranking() {
             id: jogadores.length + 1,
             nome: nome.trim(),
             pontos: Number(score),
+            modo: modo,
             data: Date.now(),
         };
 
@@ -66,6 +69,7 @@ export default function Ranking() {
                         <h2>{['🥇', '🥈', '🥉'][index]}</h2>
                         <strong>{jogador.nome}</strong>
                         <p>{jogador.pontos} pontos</p>
+                        <p>Modo: {jogador.modo || "Antigo"}</p>
                     </div>
                 ))}
             </div>
@@ -82,6 +86,7 @@ export default function Ranking() {
                         </span>
 
                         <strong>{jogador.pontos} pts</strong>
+                        <strong>Modo: {jogador.modo || "Antigo"}</strong>
                         <strong>{new Date(jogador.data).toLocaleDateString()}</strong>
                     </div>
                 ))}
@@ -102,6 +107,10 @@ export default function Ranking() {
                 />
                 <h3>
                     {score}
+                </h3>
+
+                <h3>
+                    Modo: {modo}
                 </h3>
 
                 {/*<input
