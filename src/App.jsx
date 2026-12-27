@@ -132,42 +132,32 @@ function App() {
     setTimerAtivo(true);
   };
 
+
+  const sqrs_arr = [
+    // Lado esquerdo
+    { color: 'red', x: 23, y: 80, emoji: '🌧️', textX: 58, textY: 130 },
+    { color: 'pink', x: 23, y: 190, emoji: '❄️', textX: 58, textY: 240 },
+    { color: 'purple', x: 23, y: 300, emoji: '🌬️', textX: 58, textY: 350 },
+
+    // Lado direito
+    { color: 'blue', x: 500, y: 80, emoji: '⛈️', textX: 535, textY: 130 },
+    { color: 'green', x: 500, y: 190, emoji: '🌫️', textX: 535, textY: 240 },
+    { color: 'black', x: 500, y: 300, emoji: '☀️', textX: 535, textY: 350 },
+
+    // Retângulo extra em baixo
+    { color: 'orange', x: 170, y: 350, /*width: 300, height: 100,*/ emoji: '🌊', textX: 205, textY: 400 },
+  ];
   // Desenhar os quadrados coloridos
   const drawZones = (ctx) => {
     ctx.save();
     ctx.lineWidth = 4;
     ctx.font = '30px Arial';
 
-    // Lado esquerdo
-    ctx.strokeStyle = 'red';
-    ctx.strokeRect(23, 80, 100, 100);
-    ctx.fillText('🌧️', 58, 130);
-
-    ctx.strokeStyle = 'pink';
-    ctx.strokeRect(23, 190, 100, 100);
-    ctx.fillText('❄️', 58, 240);
-
-    ctx.strokeStyle = 'purple';
-    ctx.strokeRect(23, 300, 100, 100);
-    ctx.fillText('🌬️', 58, 350);
-
-    // Lado direito
-    ctx.strokeStyle = 'blue';
-    ctx.strokeRect(500, 80, 100, 100);
-    ctx.fillText('⛈️', 535, 130);
-
-    ctx.strokeStyle = 'green';
-    ctx.strokeRect(500, 190, 100, 100);
-    ctx.fillText('🌫️', 535, 240);
-
-    ctx.strokeStyle = 'black';
-    ctx.strokeRect(500, 300, 100, 100);
-    ctx.fillText('☀️', 535, 350);
-
-    // Retângulo extra em baixo
-    ctx.strokeStyle = 'orange';
-    ctx.strokeRect(170, 350, 300, 100);
-    ctx.fillText('🌊', 305, 400);
+    sqrs_arr.forEach(({ color, x, y, width, height, emoji, textX, textY }) => {
+      ctx.strokeStyle = color;
+      ctx.strokeRect(x, y, 100, 100);
+      ctx.fillText(emoji, textX, textY);
+    });
 
     ctx.restore();
     setQuadrados(true);
@@ -205,10 +195,6 @@ function App() {
   }*/
 
   let m_points = []
-  /*const x_W_Coord = weatherRef.current.map(element => element.x);
-  const y_W_Coord = weatherRef.current.map(element => element.y);
-  const s_W_Coord = weatherRef.current.map(element => element.tamanho)
-  console.log("w coodenadas: " + x_W_Coord[0] + ";" + y_W_Coord[0] + ";" + s_W_Coord[0])*/
 
   // Deteção da mão, cara e desenho do jogo
   const detect = async (handNet, faceNet) => {
@@ -261,7 +247,7 @@ function App() {
     );
 
     if (m_points.length > 0) {
-      const ponto = m_points[0]; // pulso
+      const ponto = m_points[8]; // 
       //console.log("wrist X:" + m_points[0].x); 
 
       if (ponto) {
@@ -280,11 +266,24 @@ function App() {
           if (element.agarrado) {
             element.x = ponto.x - size / 2;
             element.y = ponto.y - size / 2;
+
+            const sqr_wet = sqrs_arr.find(s => s.emoji === element.emoji)
+
+            if (
+              sqr_wet &&
+              element.x >= sqr_wet.x && element.x <= sqr_wet.x + 100 &&
+              element.y >= sqr_wet.y && element.y <= sqr_wet.y + 100
+            ) {
+              setScore(p => p + 10);
+              element.agarrado = false;
+              element.y = videoHeight + 10;
+            }
           }
         });
       }
 
-      if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
+
+      /*if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
         if ((80 < (m_points[0].y) && (m_points[0].y) < 180) ||
           (190 < (m_points[0].y) && (m_points[0].y) < 290) ||
           (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
@@ -298,7 +297,7 @@ function App() {
             (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
             setScore((p) => p + 10);
           }
-        }
+        }*/
     }
 
     ctx.restore();
