@@ -4,16 +4,24 @@ import './Ranking.css';
 export default function Ranking() {
     let score = localStorage.getItem("Score");
 
+    const [jogadores, setJogadores] = useState([]);
+    const [nome, setNome] = useState('');
+    const [flag, setFlag] = useState(false)
+
     if (!(score >= 0)) { score = 0 }
 
-    const [jogadores, setJogadores] = useState([
-        { id: 1, nome: 'Ana', pontos: 850, data: '09/05/2023' },
-        { id: 2, nome: 'Antonio Costa', pontos: 1200, data: '10/05/2023' },
-        { id: 3, nome: 'Beatriz', pontos: 950, data: '11/05/2023' },
-    ]);
+    const guardados = JSON.parse(localStorage.getItem('jogadores'))
 
-    const [nome, setNome] = useState('');
-    //const [pontos, setPontos] = useState('');
+    if (guardados !== null && guardados.length > 0) {
+        // There is data
+        if (flag === false) {
+            setJogadores(guardados);
+            console.log('Found:', jogadores);
+            setFlag(true)
+        }
+    } else {
+        console.log('Nothing found');
+    }
 
     const adicionarJogador = (e) => {
         e.preventDefault();
@@ -29,12 +37,14 @@ export default function Ranking() {
             data: Date.now(),
         };
 
-        setJogadores([...jogadores, novoJogador]);
-        localStorage.setItem("Jogador",novoJogador.nome)
-        setNome('');
-        localStorage.setItem("Score",0)
-        localStorage.setItem("Jogador",'')
+        const novosJogadores = [...jogadores, novoJogador]
 
+        setJogadores(novosJogadores);
+        console.log(novosJogadores);
+        localStorage.setItem('jogadores', JSON.stringify(novosJogadores));
+
+        setNome('');
+        localStorage.setItem("Score", 0)
     };
 
     const rankingOrdenado = [...jogadores].sort(
