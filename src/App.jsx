@@ -9,6 +9,7 @@ import Webcam from 'react-webcam';
 
 import './App.css';
 import { drawHand } from './utilities';
+import { iniciarMusica, pararMusica } from './musica';
 
 import {
   carregarWeather,
@@ -51,6 +52,8 @@ function App() {
       }
 
       setCarregado(true);
+      setTimerAtivo(true);
+      iniciarMusica();
 
     }
 
@@ -106,6 +109,7 @@ function App() {
       setSegundos(s => {
         if (s <= 1) {
           setTimerAtivo(false);
+          pararMusica();
           return 0;
         }
 
@@ -129,6 +133,8 @@ function App() {
   const reiniciar = () => {
     setScore(0);
     setSegundos(60);
+    setTimerAtivo(true);
+    iniciarMusica();
     setTimerAtivo(true);
   };
 

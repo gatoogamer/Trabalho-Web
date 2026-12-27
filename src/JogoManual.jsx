@@ -1,7 +1,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { carregarWeather, criarWeather } from './weather';
+import { iniciarMusica, pararMusica } from './musica';
 import './JogoManual.css';
+
+
 
 const ZONAS = [
   { nome: 'Chuva', emoji: '🌧️', x: 23, y: 80, cor: 'red' },
@@ -136,6 +139,7 @@ useEffect(() => {
     setSegundos(s => {
       if (s <= 1) {
         setAtivo(false);
+        pararMusica();
         arrastadoRef.current = null;
 
         // Guardar a pontuação final
@@ -161,6 +165,7 @@ localStorage.setItem("Modo", "Manual");
     setPontuacao(0);
     setSegundos(60);
     setAtivo(true);
+    iniciarMusica();
   }
 
   // Verificar se a peça foi colocada na zona correta
