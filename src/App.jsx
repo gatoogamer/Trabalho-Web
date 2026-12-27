@@ -276,7 +276,7 @@ function App() {
             ) {
               setScore(p => p + 10);
               element.agarrado = false;
-              element.y = videoHeight + 10;
+              element.y = videoHeight + element.tamanho;
             }
           }
         });
