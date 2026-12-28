@@ -101,7 +101,7 @@ export function criarWeather(elementos) {
 
       // Cada elemento tem uma trajetória diferente.
       tipoMovimento: Math.floor(aleatorio(0, 3)),
-      
+
       // Começa sem estar agarrado
       agarrado: false
     };
@@ -112,7 +112,7 @@ export function criarWeather(elementos) {
 export function desenharWeather(ctx, elementos, largura, altura) {
 
   elementos.forEach((elemento) => {
-    if(!elemento.agarrado){elemento.y += elemento.velocidade;}
+    if (!elemento.agarrado) { elemento.y += elemento.velocidade; }
 
     // Diferentes tipos de movimento.
     if (elemento.tipoMovimento === 0) {
@@ -130,25 +130,25 @@ export function desenharWeather(ctx, elementos, largura, altura) {
     }
 
 
- // Desenha o elemento.
-ctx.save();
+    // Desenha o elemento.
+    ctx.save();
 
-ctx.font = `${elemento.tamanho}px Arial`;
-ctx.textAlign = 'center';
+    ctx.font = `${elemento.tamanho}px Arial`;
+    ctx.textAlign = 'center';
 
-// Efeito luminoso quando o elemento está agarrado.
-if (elemento.agarrado) {
-  ctx.shadowColor = '#2475e8';
-  ctx.shadowBlur = 25;
+    // Efeito luminoso quando o elemento está agarrado.
+    if (elemento.agarrado) {
+      ctx.shadowColor = '#2475e8';
+      ctx.shadowBlur = 25;
 
-  ctx.translate(elemento.x, elemento.y);
-  ctx.scale(1.25, 1.25);
-  ctx.fillText(elemento.emoji, 0, 0);
-} else {
-  ctx.fillText(elemento.emoji, elemento.x, elemento.y);
-}
+      ctx.translate(elemento.x, elemento.y);
+      ctx.scale(1.25, 1.25);
+      ctx.fillText(elemento.emoji, 0, 0);
+    } else {
+      ctx.fillText(elemento.emoji, elemento.x, elemento.y);
+    }
 
-ctx.restore();
+    ctx.restore();
 
     // Se sair do ecrã, volta a aparecer numa posição aleatória.
     /*if (

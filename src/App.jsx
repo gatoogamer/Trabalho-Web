@@ -75,6 +75,7 @@ function App() {
       p.vida--;
     });
   };
+  
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
     let intervalId;
@@ -97,7 +98,6 @@ function App() {
       }
 
       setCarregado(true);
-      setTimerAtivo(true);
     }
 
     const runModels = async () => {
@@ -113,19 +113,19 @@ function App() {
 
         console.log('Handpose and BlazeFace models loaded.');
 
-        intervalId = setInterval(async () => {
-          if (!isMounted || isDetecting) return;
+          intervalId = setInterval(async () => {
+            if (!isMounted || isDetecting) return;
 
-          isDetecting = true;
+            isDetecting = true;
 
-          try {
-            await detect(handNet, faceNet);
-          } catch (erro) {
-            console.error('Erro na deteção:', erro);
-          } finally {
-            isDetecting = false;
-          }
-        }, 120);
+            try {
+              await detect(handNet, faceNet);
+            } catch (erro) {
+              console.error('Erro na deteção:', erro);
+            } finally {
+              isDetecting = false;
+            }
+          }, 120);
 
       } catch (erro) {
         console.error('Erro ao carregar modelos:', erro);
@@ -179,7 +179,6 @@ function App() {
     particulasRef.current = [];
     setTimerAtivo(true);
     iniciarMusica();
-    setTimerAtivo(true);
   };
 
 
@@ -291,12 +290,12 @@ function App() {
     console.log(m_points);
 
     // Desenhar os elementos meteorológicos a cair
-    desenharWeather(
-      ctx,
-      weatherRef.current,
-      videoWidth,
-      videoHeight
-    );
+      desenharWeather(
+        ctx,
+        weatherRef.current,
+        videoWidth,
+        videoHeight
+      );
 
     if (m_points.length > 0) {
       const ponto = m_points[8]; // 
@@ -350,10 +349,10 @@ function App() {
     if (!quadrados || !mao) {
       console.log('Quadrados desenhados:', quadrados);
       console.log('Mão desenhada:', mao);
+      setTimerAtivo(!timer_ativo);
+      document.getElementById('dots-container').style.display = 'none';
       if (!musicando) {
         iniciarMusica();
-        setTimerAtivo(!timer_ativo);
-        document.getElementById('dots-container').style.display = 'none';
         setMusica(true);
       }
     }
