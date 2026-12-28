@@ -5,7 +5,6 @@ import { iniciarMusica, pararMusica } from './musica';
 import './JogoManual.css';
 
 
-
 const ZONAS = [
   { nome: 'Chuva', emoji: '🌧️', x: 23, y: 80, cor: 'red' },
   { nome: 'Neve', emoji: '❄️', x: 23, y: 190, cor: 'pink' },
@@ -31,7 +30,22 @@ function JogoManual() {
   const [segundos, setSegundos] = useState(60);
   const [ativo, setAtivo] = useState(false);
   const [carregado, setCarregado] = useState(false);
+  const [particulas, setParticulas] = useState([]);
 
+function criarParticulas(x, y) {
+  const novasParticulas = Array.from({ length: 12 }, (_, i) => ({
+    id: Date.now() + i,
+    x: x + 50,
+    y: y + 50,
+    angulo: (Math.PI * 2 * i) / 12
+  }));
+
+  setParticulas(novasParticulas);
+
+  setTimeout(() => {
+    setParticulas([]);
+  }, 600);
+}
   // Atualizar elementos
   function atualizarElementos(novos) {
     elementosRef.current = novos;
@@ -182,6 +196,7 @@ localStorage.setItem("Modo", "Manual");
       ) {
         if (elemento.emoji === zona.emoji) {
           setPontuacao(p => p + 10);
+          criarParticulas(zona.x, zona.y);
 
           atualizarElementos([
             ...elementosRef.current.filter(
@@ -317,6 +332,21 @@ localStorage.setItem("Modo", "Manual");
       )}
 
       <div className="manual-board" ref={boardRef}>
+      {/* Efeito de partículas ao acertar */}
+        {particulas.map(p => (
+          <span
+            key={p.id}
+            className="particula"
+            style={{
+              left: p.x,
+              top: p.y,
+              '--x': `${Math.cos(p.angulo) * 55}px`,
+              '--y': `${Math.sin(p.angulo) * 55}px`
+            }}
+          >
+            ✨
+          </span>
+        ))}
 
         {/* Zonas meteorológicas */}
         {ZONAS.map(zona => (

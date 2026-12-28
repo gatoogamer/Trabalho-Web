@@ -23,6 +23,8 @@ function App() {
   const canvasRef = useRef(null);// Referência para o canvas onde será desenhado o jogo
   const weatherRef = useRef([]);// Referência dos elementos meteorológicos
 
+  // Referência para as partículas
+  const particulasRef = useRef([]);
 
   const [score, setScore] = useState(0);//pontuação
   const [segundos, setSegundos] = useState(60);//timer
@@ -32,6 +34,47 @@ function App() {
   const [mao, setMao] = useState(false);
 
 
+// Criar partículas quando o jogador acerta
+const criarParticulas = (x, y) => {
+  const novas = Array.from({ length: 12 }, (_, i) => ({
+    id: Date.now() + i,
+    x,
+    y,
+    angulo: (Math.PI * 2 * i) / 12,
+    vida: 30
+  }));
+
+  particulasRef.current.push(...novas);
+};
+
+// Desenhar as partículas no canvas
+const desenharParticulas = (ctx) => {
+  particulasRef.current = particulasRef.current.filter(
+    p => p.vida > 0
+  );
+
+  particulasRef.current.forEach(p => {
+    const progresso = (30 - p.vida) / 30;
+
+    const distancia = progresso * 55;
+
+    const x = p.x + Math.cos(p.angulo) * distancia;
+    const y = p.y + Math.sin(p.angulo) * distancia;
+
+    ctx.save();
+
+    ctx.globalAlpha = p.vida / 30;
+    ctx.font = '20px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.fillText('✨', x, y);
+
+    ctx.restore();
+
+    p.vida--;
+  });
+};
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
     let intervalId;
@@ -43,7 +86,9 @@ function App() {
     async function iniciarWeather() {
       const elementos = await carregarWeather();
 
-      if (!(elementos.length >= 0)) { document.getElementById('erro_api_msg').style.display = 'flex' }
+      if (!(elementos.length >= 0)) {
+        document.getElementById('erro_api_msg').style.display = 'flex';
+      }
 
       if (!cancelado) {
         console.log('Weather carregado:', elementos);
@@ -120,7 +165,7 @@ function App() {
     if (segundos == 0) {
       clearInterval(intervalo);
       setTimerAtivo(false);
-      document.getElementById('reiniciar').style.display = 'block'
+      document.getElementById('reiniciar').style.display = 'block';
       localStorage.setItem("Score", score);
       localStorage.setItem("Modo", "Camara");
 
@@ -133,6 +178,7 @@ function App() {
   const reiniciar = () => {
     setScore(0);
     setSegundos(60);
+    particulasRef.current = [];
     setTimerAtivo(true);
     iniciarMusica();
     setTimerAtivo(true);
@@ -153,6 +199,7 @@ function App() {
     // Retângulo extra em baixo
     { color: 'orange', x: 170, y: 350, /*width: 300, height: 100,*/ emoji: '🌊', textX: 205, textY: 400 },
   ];
+
   // Desenhar os quadrados coloridos
   const drawZones = (ctx) => {
     ctx.save();
@@ -194,13 +241,14 @@ function App() {
     ctx.restore();
     setMao(true);
   };
+
   /*const navigate = useNavigate();
 
   if (segundos == 60) {
     navigate("/"); // go to Home
   }*/
 
-  let m_points = []
+  let m_points = [];
 
   // Deteção da mão, cara e desenho do jogo
   const detect = async (handNet, faceNet) => {
@@ -242,7 +290,7 @@ function App() {
 
     // Desenhar as mãos
     m_points = drawHand(hand, ctx);
-    console.log(m_points)
+    console.log(m_points);
 
     // Desenhar os elementos meteorológicos a cair
     desenharWeather(
@@ -258,7 +306,7 @@ function App() {
 
       if (ponto) {
         weatherRef.current.forEach((element) => {
-          const size = element.tamanho
+          const size = element.tamanho;
 
           const sobre =
             element.x < ponto.x && ponto.x < element.x + size &&
@@ -273,7 +321,7 @@ function App() {
             element.x = ponto.x - size / 2;
             element.y = ponto.y - size / 2;
 
-            const sqr_wet = sqrs_arr.find(s => s.emoji === element.emoji)
+            const sqr_wet = sqrs_arr.find(s => s.emoji === element.emoji);
 
             if (
               sqr_wet &&
@@ -281,6 +329,13 @@ function App() {
               element.y >= sqr_wet.y && element.y <= sqr_wet.y + 100
             ) {
               setScore(p => p + 10);
+
+              // Criar partículas no centro da caixa quando acerta
+              criarParticulas(
+                sqr_wet.x + 50,
+                sqr_wet.y + 50
+              );
+
               element.agarrado = false;
               element.y = videoHeight + element.tamanho;
             }
@@ -306,12 +361,16 @@ function App() {
         }*/
     }
 
+    // Desenhar as partículas
+    desenharParticulas(ctx);
+
     ctx.restore();
+
     if (!quadrados || !mao) {
       console.log('Quadrados desenhados:', quadrados);
       console.log('Mão desenhada:', mao);
       setTimerAtivo(!timer_ativo);
-      document.getElementById('dots-container').style.display = 'none'
+      document.getElementById('dots-container').style.display = 'none';
     }
   };
 
