@@ -12,7 +12,8 @@ const ZONAS = [
   { nome: 'Trovoada', emoji: '⛈️', x: 500, y: 80, cor: 'blue' },
   { nome: 'Nevoeiro', emoji: '🌫️', x: 500, y: 190, cor: 'green' },
   { nome: 'Calor', emoji: '☀️', x: 500, y: 300, cor: 'black' },
-  {nome: 'Agitação marítima',emoji: '🌊',x: 170,y: 350,cor: 'orange'
+  {
+    nome: 'Agitação marítima', emoji: '🌊', x: 170, y: 350, cor: 'orange'
     // ,largura: 300,
     // altura: 100
   }
@@ -32,20 +33,21 @@ function JogoManual() {
   const [carregado, setCarregado] = useState(false);
   const [particulas, setParticulas] = useState([]);
 
-function criarParticulas(x, y) {
-  const novasParticulas = Array.from({ length: 12 }, (_, i) => ({
-    id: Date.now() + i,
-    x: x + 50,
-    y: y + 50,
-    angulo: (Math.PI * 2 * i) / 12
-  }));
 
-  setParticulas(novasParticulas);
+  function criarParticulas(x, y) {
+    const novasParticulas = Array.from({ length: 12 }, (_, i) => ({
+      id: Date.now() + i,
+      x: x + 50,
+      y: y + 50,
+      angulo: (Math.PI * 2 * i) / 12
+    }));
 
-  setTimeout(() => {
-    setParticulas([]);
-  }, 600);
-}
+    setParticulas(novasParticulas);
+
+    setTimeout(() => {
+      setParticulas([]);
+    }, 600);
+  }
   // Atualizar elementos
   function atualizarElementos(novos) {
     elementosRef.current = novos;
@@ -109,12 +111,12 @@ function criarParticulas(x, y) {
         if (elemento.tipoMovimento === 0) {
           x += elemento.movimentoLateral;
 
-        // Movimento ondulado
+          // Movimento ondulado
         } else if (elemento.tipoMovimento === 1) {
           oscilacao += 0.05;
           x += Math.sin(oscilacao) * elemento.intensidade;
 
-        // Movimento diagonal
+          // Movimento diagonal
         } else {
           x += elemento.movimentoLateral * 1.5;
         }
@@ -145,30 +147,30 @@ function criarParticulas(x, y) {
   }, [ativo]);
 
 
-// Temporizador
-useEffect(() => {
-  if (!ativo) return;
+  // Temporizador
+  useEffect(() => {
+    if (!ativo) return;
 
-  const intervalo = setInterval(() => {
-    setSegundos(s => {
-      if (s <= 1) {
-        setAtivo(false);
-        pararMusica();
-        arrastadoRef.current = null;
+    const intervalo = setInterval(() => {
+      setSegundos(s => {
+        if (s <= 1) {
+          setAtivo(false);
+          pararMusica();
+          arrastadoRef.current = null;
 
-        // Guardar a pontuação final
-        localStorage.setItem("Score", pontuacao);
-localStorage.setItem("Modo", "Manual");
+          // Guardar a pontuação final
+          localStorage.setItem("Score", pontuacao);
+          localStorage.setItem("Modo", "Manual");
 
-        return 0;
-      }
+          return 0;
+        }
 
-      return s - 1;
-    });
-  }, 1000);
+        return s - 1;
+      });
+    }, 1000);
 
-  return () => clearInterval(intervalo);
-}, [ativo, pontuacao]);
+    return () => clearInterval(intervalo);
+  }, [ativo, pontuacao]);
 
 
   // Iniciar ou reiniciar o jogo
@@ -210,7 +212,7 @@ localStorage.setItem("Modo", "Manual");
             )
           ]);
         }
-        else if(elemento.emoji !== zona.emoji){
+        else if (elemento.emoji !== zona.emoji) {
           setPontuacao(p => p - 10);
 
           atualizarElementos([
@@ -332,7 +334,7 @@ localStorage.setItem("Modo", "Manual");
       )}
 
       <div className="manual-board" ref={boardRef}>
-      {/* Efeito de partículas ao acertar */}
+        {/* Efeito de partículas ao acertar */}
         {particulas.map(p => (
           <span
             key={p.id}
@@ -369,11 +371,10 @@ localStorage.setItem("Modo", "Manual");
         {elementos.map(elemento => (
           <div
             key={elemento.id}
-            className={`peca-manual ${
-              arrastadoRef.current?.id === elemento.id
+            className={`peca-manual ${arrastadoRef.current?.id === elemento.id
                 ? 'agarrada'
                 : ''
-            }`}
+              }`}
             style={{
               left: elemento.x,
               top: elemento.y,

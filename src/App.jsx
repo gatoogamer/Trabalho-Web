@@ -31,50 +31,50 @@ function App() {
   const [timer_ativo, setTimerAtivo] = useState(false);
   const [carregado, setCarregado] = useState(false);// verifica se carrego
   const [quadrados, setQuadrados] = useState(false);
+  const [musicando, setMusica] = useState(false);
   const [mao, setMao] = useState(false);
 
+  // Criar partículas quando o jogador acerta
+  const criarParticulas = (x, y) => {
+    const novas = Array.from({ length: 12 }, (_, i) => ({
+      id: Date.now() + i,
+      x,
+      y,
+      angulo: (Math.PI * 2 * i) / 12,
+      vida: 30
+    }));
 
-// Criar partículas quando o jogador acerta
-const criarParticulas = (x, y) => {
-  const novas = Array.from({ length: 12 }, (_, i) => ({
-    id: Date.now() + i,
-    x,
-    y,
-    angulo: (Math.PI * 2 * i) / 12,
-    vida: 30
-  }));
+    particulasRef.current.push(...novas);
+  };
 
-  particulasRef.current.push(...novas);
-};
+  // Desenhar as partículas no canvas
+  const desenharParticulas = (ctx) => {
+    particulasRef.current = particulasRef.current.filter(
+      p => p.vida > 0
+    );
 
-// Desenhar as partículas no canvas
-const desenharParticulas = (ctx) => {
-  particulasRef.current = particulasRef.current.filter(
-    p => p.vida > 0
-  );
+    particulasRef.current.forEach(p => {
+      const progresso = (30 - p.vida) / 30;
 
-  particulasRef.current.forEach(p => {
-    const progresso = (30 - p.vida) / 30;
+      const distancia = progresso * 55;
 
-    const distancia = progresso * 55;
+      const x = p.x + Math.cos(p.angulo) * distancia;
+      const y = p.y + Math.sin(p.angulo) * distancia;
 
-    const x = p.x + Math.cos(p.angulo) * distancia;
-    const y = p.y + Math.sin(p.angulo) * distancia;
+      ctx.save();
 
-    ctx.save();
+      ctx.globalAlpha = p.vida / 30;
+      ctx.font = '20px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
 
-    ctx.globalAlpha = p.vida / 30;
-    ctx.font = '20px Arial';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+      ctx.fillText('✨', x, y);
 
-    ctx.fillText('✨', x, y);
+      ctx.restore();
 
-    ctx.restore();
-
-    p.vida--;
-  });
-};
+      p.vida--;
+    });
+  };
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
     let intervalId;
@@ -98,8 +98,6 @@ const desenharParticulas = (ctx) => {
 
       setCarregado(true);
       setTimerAtivo(true);
-      iniciarMusica();
-
     }
 
     const runModels = async () => {
@@ -342,23 +340,6 @@ const desenharParticulas = (ctx) => {
           }
         });
       }
-
-
-      /*if (24 < (m_points[0].x) && (m_points[0].x) < 123) {
-        if ((80 < (m_points[0].y) && (m_points[0].y) < 180) ||
-          (190 < (m_points[0].y) && (m_points[0].y) < 290) ||
-          (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
-          setScore((p) => p + 10);
-        }
-      }
-      else
-        if (500 < (m_points[0].x) && (m_points[0].x) < 599) {
-          if ((80 < (m_points[0].y) && (m_points[0].y) < 180) ||
-            (190 < (m_points[0].y) && (m_points[0].y) < 290) ||
-            (300 < (m_points[0].y) && (m_points[0].y) < 400)) {
-            setScore((p) => p + 10);
-          }
-        }*/
     }
 
     // Desenhar as partículas
@@ -369,9 +350,15 @@ const desenharParticulas = (ctx) => {
     if (!quadrados || !mao) {
       console.log('Quadrados desenhados:', quadrados);
       console.log('Mão desenhada:', mao);
-      setTimerAtivo(!timer_ativo);
-      document.getElementById('dots-container').style.display = 'none';
+      if(!musicando){
+        iniciarMusica();
+        setTimerAtivo(!timer_ativo);
+        document.getElementById('dots-container').style.display = 'none';
+        setMusica(true);
     }
+    }
+
+    
   };
 
   return (

@@ -2,8 +2,12 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router';
 import App from './App.jsx';
 import Ranking from './Ranking.jsx';
 import JogoManual from './JogoManual.jsx';
+import { pararMusica } from './musica';
 
 function HowToPlay() {
+
+    pararMusica();
+
     return (<>
         <div style={{ maxWidth: 600, margin: '0 auto', padding: 16, lineHeight: 1.6 }}>
             <h1>Como Jogar</h1>
