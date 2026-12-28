@@ -350,16 +350,20 @@ function App() {
     if (!quadrados || !mao) {
       console.log('Quadrados desenhados:', quadrados);
       console.log('Mão desenhada:', mao);
-      if(!musicando){
+      if (!musicando) {
         iniciarMusica();
         setTimerAtivo(!timer_ativo);
         document.getElementById('dots-container').style.display = 'none';
         setMusica(true);
+      }
     }
-    }
-
-    
   };
+
+  useEffect(() => {
+    return () => {
+      pararMusica(); // runs when you leave this page
+    };
+  }, []);
 
   return (
     <div className="App">

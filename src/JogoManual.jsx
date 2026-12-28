@@ -302,6 +302,12 @@ function JogoManual() {
     atualizarElementos([...elementosRef.current]);
   }
 
+  useEffect(() => {
+      return () => {
+        pararMusica(); // runs when you leave this page
+      };
+    }, []);
+
   return (
     <div className="manual-page">
 

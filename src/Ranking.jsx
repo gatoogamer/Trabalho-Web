@@ -1,8 +1,5 @@
-
 import React, { useState } from 'react';
 import './Ranking.css';
-import { iniciarMusica, pararMusica } from './musica';
-
 
 export default function Ranking() {
     let score = localStorage.getItem("Score");
@@ -11,8 +8,6 @@ export default function Ranking() {
     const [jogadores, setJogadores] = useState([]);
     const [nome, setNome] = useState('');
     const [flag, setFlag] = useState(false)
-
-    pararMusica();
 
     if (!(score >= 0)) { score = 0 }
 
