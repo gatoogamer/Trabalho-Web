@@ -114,3 +114,21 @@
     transform: rotate(360deg);
   }
 }
+/* Efeito visual ao agarrar um elemento */
+@keyframes elementoAgarrado {
+  0% {
+    filter: drop-shadow(0 0 3px #2475e8);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 15px #2475e8)
+            drop-shadow(0 0 25px #64b5ff);
+    transform: scale(1.3);
+  }
+
+  100% {
+    filter: drop-shadow(0 0 8px #2475e8);
+    transform: scale(1.15);
+  }
+}

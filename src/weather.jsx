@@ -129,12 +129,26 @@ export function desenharWeather(ctx, elementos, largura, altura) {
       elemento.x += elemento.movimentoLateral * 1.5;
     }
 
-    // Desenha o elemento.
-    ctx.save();
-    ctx.font = `${elemento.tamanho}px Arial`;
-    ctx.textAlign = 'center';
-    ctx.fillText(elemento.emoji, elemento.x, elemento.y);
-    ctx.restore();
+
+ // Desenha o elemento.
+ctx.save();
+
+ctx.font = `${elemento.tamanho}px Arial`;
+ctx.textAlign = 'center';
+
+// Efeito luminoso quando o elemento está agarrado.
+if (elemento.agarrado) {
+  ctx.shadowColor = '#2475e8';
+  ctx.shadowBlur = 25;
+
+  ctx.translate(elemento.x, elemento.y);
+  ctx.scale(1.25, 1.25);
+  ctx.fillText(elemento.emoji, 0, 0);
+} else {
+  ctx.fillText(elemento.emoji, elemento.x, elemento.y);
+}
+
+ctx.restore();
 
     // Se sair do ecrã, volta a aparecer numa posição aleatória.
     /*if (

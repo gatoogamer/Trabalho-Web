@@ -69,8 +69,11 @@
 }
 
 .peca-manual.agarrada {
-  filter: drop-shadow(0 0 5px #2475e8);
+  filter: drop-shadow(0 0 12px #2475e8)
+          drop-shadow(0 0 20px #64b5ff);
   cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.2);
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .manual-controls button,
