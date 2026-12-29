@@ -1,76 +1,110 @@
 
+
 import { BrowserRouter, Routes, Route, Link } from 'react-router';
 import { useState } from 'react';
 import App from './App.jsx';
 import Ranking from './Ranking.jsx';
 import JogoManual from './JogoManual.jsx';
-import { iniciarMusica, pararMusica, alterarVolume } from './musica';
+import { alterarVolume } from './musica';
+import './Home.css';
 
 function HowToPlay() {
-    return (<>
-        <div style={{ maxWidth: 600, margin: '0 auto', padding: 16, lineHeight: 1.6 }}>
-            <h1>Como Jogar</h1>
-            <p>Usar a mao para arrastar os elementos do meteorologicos para os respetivos locais corretos</p>
-            <b>Aconcelhamos a distanciar-se +/- 3 passos da camara</b>
+    return (
+        <main className="home-container">
+            <section className="home-hero">
+                <span className="home-icon">🌦️</span>
+                <h1>WeatherDrag</h1>
 
-            <h2>Objetivo</h2>
-            <p>colocar os elementos meteorologicos na sua posição correta</p>
+            </section>
 
-            <h2>Como Jogar</h2>
-            <ol>
-                <li>Usar a mao para arrastar</li>
-                <li>colocar os elementos na sua posição correta</li>
-                <li>nao deixar os elementos cairem</li>
-            </ol>
+            <section className="home-card">
+                <h2>Como Jogar</h2>
+                <p>
+                    Utiliza a tua mão para agarrar os elementos meteorológicos
+                    e arrastá-los para as respetivas caixas.
+                </p>
 
-            <h2>Pontuação</h2>
-            <ul>
-                <li>elemento na caixa correta: <strong>+10 pontos</strong></li>
-            </ul>
+                <div className="home-tip">
+                    <span></span>
+                    <p>
+                        No modo de câmara, aconselhado manter distancia confortavel para usar a mão.
+                    </p>
+                </div>
+            </section>
 
-            <h2>Como Ganhar</h2>
-            <p>colocar o maximo de elementos nas posiçoes corretas até acabr o tempo</p>
-        </div>
-    </>
+            <section className="home-card">
+                <h2>Objetivo</h2>
+                <p>
+                    Colocar o maior número possível de elementos meteorológicos
+                    nas posições corretas antes de o tempo terminar.
+                </p>
+            </section>
+
+            <section className="home-card">
+                <h2>Regras do jogo</h2>
+                <ol className="home-list">
+                    <li>Utilizar a mão para agarrar os elementos.</li>
+                    <li>Arrastar os elementos para a caixa correspondente.</li>
+                    <li>Tentar não deixar os elementos cair.</li>
+                    <li>Conseguir a maior pontuação possível!</li>
+                </ol>
+            </section>
+
+            <section className="home-card">
+                <h2>Pontuação</h2>
+                <div className="home-score">
+                    <span>Elemento na caixa correta</span>
+                    <strong>+10 pontos</strong>
+                </div>
+            </section>
+
+            <section className="home-card home-final">
+                <h2>Como Ganhar</h2>
+                <p>
+                    Acumula o máximo de pontos possível até o tempo acabar
+                    e tenta alcançar o topo do ranking!
+                </p>
+            </section>
+        </main>
     );
 }
 
 export default function Home() {
-
     const [musicaLigada, setMusicaLigada] = useState(true);
 
-const alternarMusica = () => {
-    if (musicaLigada) {
-        alterarVolume(0);
-    } else {
-        alterarVolume(0.3);
-    }
+    const alternarMusica = () => {
+        if (musicaLigada) {
+            alterarVolume(0);
+        } else {
+            alterarVolume(0.3);
+        }
 
-    setMusicaLigada(!musicaLigada);
-};
+        setMusicaLigada(!musicaLigada);
+    };
+
     return (
         <BrowserRouter>
-            <nav>
-                <Link to="/">Home</Link> |{" "}
-                <Link to="/app">JogoCamera</Link> |{" "}
-                <Link to="/JogoManual">JogoManual</Link> |{" "}
-                <Link to="/ranking">Ranking</Link>
+            <header className="navbar">
+                <Link to="/" className="navbar-logo">
+                    🌤️ WeatherDrag
+                </Link>
+
+                <nav className="navbar-links">
+                    <Link to="/">Home</Link>
+                    <Link to="/app">Jogo Câmara</Link>
+                    <Link to="/JogoManual">Jogo Manual</Link>
+                    <Link to="/ranking">Ranking</Link>
+                </nav>
 
                 <button
+                    className="botao-musica"
                     onClick={alternarMusica}
-                    style={{
-                        marginLeft: 20,
-                        padding: '8px 14px',
-                        borderRadius: 10,
-                        border: 'none',
-                        cursor: 'pointer',
-                        backgroundColor: '#263b55',
-                        color: 'white'
-                    }}
                 >
-                    {musicaLigada ? '🔊 Desligar música' : '🔇 Ligar música'}
+                    {musicaLigada
+                        ? '🔊 '
+                        : '🔇 '}
                 </button>
-            </nav>
+            </header>
 
             <Routes>
                 <Route path="/" element={<HowToPlay />} />
