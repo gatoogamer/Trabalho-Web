@@ -22,9 +22,7 @@ function App() {
   const webcamRef = useRef(null);// Referências para a webcam e o canvas
   const canvasRef = useRef(null);// Referência para o canvas onde será desenhado o jogo
   const weatherRef = useRef([]);// Referência dos elementos meteorológicos
-
-  // Referência para as partículas
-  const particulasRef = useRef([]);
+  const particulasRef = useRef([]);// Referência para as partículas
 
   const [score, setScore] = useState(0);//pontuação
   const [segundos, setSegundos] = useState(60);//timer
@@ -33,6 +31,25 @@ function App() {
   const [quadrados, setQuadrados] = useState(false);
   const [musicando, setMusica] = useState(false);
   const [mao, setMao] = useState(false);
+
+  const sqrs_arr = [
+    // Lado esquerdo
+    { color: 'red', x: 23, y: 80, emoji: '🌧️', textX: 58, textY: 130 },
+    { color: 'pink', x: 23, y: 190, emoji: '❄️', textX: 58, textY: 240 },
+    { color: 'purple', x: 23, y: 300, emoji: '🌬️', textX: 58, textY: 350 },
+
+    // Lado direito
+    { color: 'blue', x: 500, y: 80, emoji: '⛈️', textX: 535, textY: 130 },
+    { color: 'green', x: 500, y: 190, emoji: '🌫️', textX: 535, textY: 240 },
+    { color: 'black', x: 500, y: 300, emoji: '☀️', textX: 535, textY: 350 },
+
+    // Retângulo extra em baixo
+    //{ color: 'orange', x: 170, y: 350, /*width: 300, height: 100,*/ emoji: '🌊', textX: 205, textY: 400 },
+  ];
+
+  let m_points = [];
+  let face_sqr = [];
+  let mar = [];
 
   // Criar partículas quando o jogador acerta
   const criarParticulas = (x, y) => {
@@ -75,7 +92,7 @@ function App() {
       p.vida--;
     });
   };
-  
+
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
     let intervalId;
@@ -113,19 +130,19 @@ function App() {
 
         console.log('Handpose and BlazeFace models loaded.');
 
-          intervalId = setInterval(async () => {
-            if (!isMounted || isDetecting) return;
+        intervalId = setInterval(async () => {
+          if (!isMounted || isDetecting) return;
 
-            isDetecting = true;
+          isDetecting = true;
 
-            try {
-              await detect(handNet, faceNet);
-            } catch (erro) {
-              console.error('Erro na deteção:', erro);
-            } finally {
-              isDetecting = false;
-            }
-          }, 120);
+          try {
+            await detect(handNet, faceNet);
+          } catch (erro) {
+            console.error('Erro na deteção:', erro);
+          } finally {
+            isDetecting = false;
+          }
+        }, 120);
 
       } catch (erro) {
         console.error('Erro ao carregar modelos:', erro);
@@ -152,7 +169,7 @@ function App() {
       setSegundos(s => {
         if (s <= 1) {
           setTimerAtivo(false);
-          pararMusica();
+          //pararMusica();
           return 0;
         }
 
@@ -163,10 +180,18 @@ function App() {
     if (segundos == 0) {
       clearInterval(intervalo);
       setTimerAtivo(false);
-      document.getElementById('reiniciar').style.display = 'block';
+      weatherRef.current = [];
+      document.getElementById('btns').style.display = 'block';
       localStorage.setItem("Score", score);
       localStorage.setItem("Modo", "Camara");
+      pararMusica()
+    }
 
+    if (segundos >= 1) {
+      if (!musicando) {
+        iniciarMusica();
+        setMusica(true);
+      }
     }
 
     return () => clearInterval(intervalo);
@@ -176,34 +201,25 @@ function App() {
   const reiniciar = () => {
     setScore(0);
     setSegundos(60);
+    weatherRef.current = criarWeather(elementos);
     particulasRef.current = [];
     setTimerAtivo(true);
     iniciarMusica();
   };
 
-
-  const sqrs_arr = [
-    // Lado esquerdo
-    { color: 'red', x: 23, y: 80, emoji: '🌧️', textX: 58, textY: 130 },
-    { color: 'pink', x: 23, y: 190, emoji: '❄️', textX: 58, textY: 240 },
-    { color: 'purple', x: 23, y: 300, emoji: '🌬️', textX: 58, textY: 350 },
-
-    // Lado direito
-    { color: 'blue', x: 500, y: 80, emoji: '⛈️', textX: 535, textY: 130 },
-    { color: 'green', x: 500, y: 190, emoji: '🌫️', textX: 535, textY: 240 },
-    { color: 'black', x: 500, y: 300, emoji: '☀️', textX: 535, textY: 350 },
-
-    // Retângulo extra em baixo
-    { color: 'orange', x: 170, y: 350, /*width: 300, height: 100,*/ emoji: '🌊', textX: 205, textY: 400 },
-  ];
+  // Guardar score
+  const guardar = () => {
+    const navigate = useNavigate();
+    navigate("/ranking");
+  };
 
   // Desenhar os quadrados coloridos
-  const drawZones = (ctx) => {
+  const drawZones = (ctx, lista) => {
     ctx.save();
     ctx.lineWidth = 4;
     ctx.font = '30px Arial';
 
-    sqrs_arr.forEach(({ color, x, y, width, height, emoji, textX, textY }) => {
+    lista.forEach(({ color, x, y, emoji, textX, textY }) => {
       ctx.strokeStyle = color;
       ctx.strokeRect(x, y, 100, 100);
       ctx.fillText(emoji, textX, textY);
@@ -215,6 +231,7 @@ function App() {
 
   // Desenhar as caras detetadas
   const drawFaces = (predictions, ctx) => {
+    const coords = [];
     if (!predictions || predictions.length === 0) return;
 
     ctx.save();
@@ -225,6 +242,7 @@ function App() {
 
       const width = x2 - x;
       const height = y2 - y;
+      coords.push({ x, y, width, height });
 
       ctx.strokeStyle = '#00e5ff';
       ctx.lineWidth = 3;
@@ -237,15 +255,8 @@ function App() {
 
     ctx.restore();
     setMao(true);
+    return coords;
   };
-
-  /*const navigate = useNavigate();
-
-  if (segundos == 60) {
-    navigate("/"); // go to Home
-  }*/
-
-  let m_points = [];
 
   // Deteção da mão, cara e desenho do jogo
   const detect = async (handNet, faceNet) => {
@@ -280,22 +291,29 @@ function App() {
     ctx.scale(-1, 1);
 
     // Desenhar as casas
-    drawZones(ctx);
+    drawZones(ctx, sqrs_arr);
 
     // Desenhar as caras
-    drawFaces(faces, ctx);
+    face_sqr = drawFaces(faces, ctx);
+
+    if (face_sqr && face_sqr.length > 0) {
+      const hlf_pt = (face_sqr[0].x) + 50;
+      mar = [{ color: 'orange', x: hlf_pt, y: 350, emoji: '🌊', textX: (hlf_pt + 35), textY: 400 }];
+    } else {
+      mar = [{ color: 'orange', x: 262, y: 350, emoji: '🌊', textX: 297, textY: 400 }];
+    }
+    drawZones(ctx, mar);
 
     // Desenhar as mãos
     m_points = drawHand(hand, ctx);
-    console.log(m_points);
 
     // Desenhar os elementos meteorológicos a cair
-      desenharWeather(
-        ctx,
-        weatherRef.current,
-        videoWidth,
-        videoHeight
-      );
+    desenharWeather(
+      ctx,
+      weatherRef.current,
+      videoWidth,
+      videoHeight
+    );
 
     if (m_points.length > 0) {
       const ponto = m_points[8]; // 
@@ -306,8 +324,8 @@ function App() {
           const size = element.tamanho;
 
           const sobre =
-            element.x < ponto.x && ponto.x < element.x + size &&
-            element.y < ponto.y && ponto.y < element.y + size;
+            element.x < ponto.x && ponto.x < (element.x + size) &&
+            element.y < ponto.y && ponto.y < (element.y + size);
 
           if (sobre) {
             element.agarrado = true;
@@ -351,10 +369,6 @@ function App() {
       console.log('Mão desenhada:', mao);
       setTimerAtivo(!timer_ativo);
       document.getElementById('dots-container').style.display = 'none';
-      if (!musicando) {
-        iniciarMusica();
-        setMusica(true);
-      }
     }
   };
 
@@ -431,10 +445,15 @@ function App() {
           <h2>
             Pontuação: {score} pontos
           </h2>
-          <button className='reiniciar'
-            id='reiniciar'
+          <button className='btns'
+            id='btns'
             onClick={reiniciar}>
             Reiniciar
+          </button>
+          <button className='btns'
+            id='btns'
+            onClick={guardar}>
+            Guardar
           </button>
         </div>
 
