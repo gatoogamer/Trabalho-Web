@@ -1,11 +1,12 @@
+
 import { BrowserRouter, Routes, Route, Link } from 'react-router';
+import { useState } from 'react';
 import App from './App.jsx';
 import Ranking from './Ranking.jsx';
 import JogoManual from './JogoManual.jsx';
+import { iniciarMusica, pararMusica, alterarVolume } from './musica';
 
 function HowToPlay() {
-
-
     return (<>
         <div style={{ maxWidth: 600, margin: '0 auto', padding: 16, lineHeight: 1.6 }}>
             <h1>Como Jogar</h1>
@@ -35,6 +36,18 @@ function HowToPlay() {
 }
 
 export default function Home() {
+
+    const [musicaLigada, setMusicaLigada] = useState(true);
+
+const alternarMusica = () => {
+    if (musicaLigada) {
+        alterarVolume(0);
+    } else {
+        alterarVolume(0.3);
+    }
+
+    setMusicaLigada(!musicaLigada);
+};
     return (
         <BrowserRouter>
             <nav>
@@ -42,6 +55,21 @@ export default function Home() {
                 <Link to="/app">JogoCamera</Link> |{" "}
                 <Link to="/JogoManual">JogoManual</Link> |{" "}
                 <Link to="/ranking">Ranking</Link>
+
+                <button
+                    onClick={alternarMusica}
+                    style={{
+                        marginLeft: 20,
+                        padding: '8px 14px',
+                        borderRadius: 10,
+                        border: 'none',
+                        cursor: 'pointer',
+                        backgroundColor: '#263b55',
+                        color: 'white'
+                    }}
+                >
+                    {musicaLigada ? '🔊 Desligar música' : '🔇 Ligar música'}
+                </button>
             </nav>
 
             <Routes>
