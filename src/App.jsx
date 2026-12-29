@@ -1,5 +1,5 @@
-
 import React, { useRef, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import * as tf from '@tensorflow/tfjs';
 import * as handpose from '@tensorflow-models/handpose';
 import * as blazeface from '@tensorflow-models/blazeface';
@@ -18,6 +18,7 @@ import {
 } from './weather';
 
 function App() {
+  const navigate = useNavigate();
 
   const webcamRef = useRef(null);// Referências para a webcam e o canvas
   const canvasRef = useRef(null);// Referência para o canvas onde será desenhado o jogo
@@ -105,7 +106,7 @@ function App() {
       const elementos = await carregarWeather();
 
       if (!(elementos.length >= 0)) {
-        document.getElementById('erro_api_msg').style.display = 'flex';
+        document.getAllElementById('erro_api_msg').style.display = 'flex';
       }
 
       if (!cancelado) {
@@ -181,7 +182,8 @@ function App() {
       clearInterval(intervalo);
       setTimerAtivo(false);
       weatherRef.current = [];
-      document.getElementById('btns').style.display = 'block';
+      document.getElementById('reiniciar').style.display = 'inline-block';
+      document.getElementById('guardar').style.display = 'inline-block';
       localStorage.setItem("Score", score);
       localStorage.setItem("Modo", "Camara");
       pararMusica()
@@ -201,16 +203,17 @@ function App() {
   const reiniciar = () => {
     setScore(0);
     setSegundos(60);
-    weatherRef.current = criarWeather(elementos);
+
     particulasRef.current = [];
     setTimerAtivo(true);
     iniciarMusica();
+    document.getElementById('reiniciar').style.display = 'none';
+    document.getElementById('guardar').style.display = 'none';
   };
 
   // Guardar score
   const guardar = () => {
-    const navigate = useNavigate();
-    navigate("/ranking");
+    navigate('/ranking');
   };
 
   // Desenhar os quadrados coloridos
@@ -446,17 +449,18 @@ function App() {
             Pontuação: {score} pontos
           </h2>
           <button className='btns'
-            id='btns'
-            onClick={reiniciar}>
+            id='reiniciar'
+            // onClick={reiniciar}>
+            onClick={() => window.location.reload()}>
             Reiniciar
           </button>
           <button className='btns'
-            id='btns'
-            onClick={guardar}>
+            id='guardar'
+            onClick={guardar}
+            >
             Guardar
           </button>
         </div>
-
       </header>
     </div >
   );

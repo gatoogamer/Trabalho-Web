@@ -10,6 +10,7 @@ function HowToPlay() {
         <div style={{ maxWidth: 600, margin: '0 auto', padding: 16, lineHeight: 1.6 }}>
             <h1>Como Jogar</h1>
             <p>Usar a mao para arrastar os elementos do meteorologicos para os respetivos locais corretos</p>
+            <b>Aconcelhamos a distanciar-se +/- 3 passos da camara</b>
 
             <h2>Objetivo</h2>
             <p>colocar os elementos meteorologicos na sua posição correta</p>
@@ -23,13 +24,11 @@ function HowToPlay() {
 
             <h2>Pontuação</h2>
             <ul>
-                <li><strong>Elemento 1:</strong> 10 points</li>
-                <li><strong>Elemento 2:</strong> 25 points</li>
-                <li><strong>Elemento 3:</strong> -5 points</li>
+                <li>elemento na caixa correta: <strong>+10 pontos</strong></li>
             </ul>
 
             <h2>Como Ganhar</h2>
-            <p>colocar o maximo de elementos nas posiçoes corretas sem errar</p>
+            <p>colocar o maximo de elementos nas posiçoes corretas até acabr o tempo</p>
         </div>
     </>
     );
