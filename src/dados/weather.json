@@ -1,0 +1,31 @@
+
+[
+  {
+    "nome": "Chuva",
+    "emoji": "🌧️"
+  },
+  {
+    "nome": "Neve",
+    "emoji": "❄️"
+  },
+  {
+    "nome": "Vento",
+    "emoji": "🌬️"
+  },
+  {
+    "nome": "Trovoada",
+    "emoji": "⛈️"
+  },
+  {
+    "nome": "Nevoeiro",
+    "emoji": "🌫️"
+  },
+  {
+    "nome": "Calor",
+    "emoji": "☀️"
+  },
+  {
+    "nome": "Agitação marítima",
+    "emoji": "🌊"
+  }
+]

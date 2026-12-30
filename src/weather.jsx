@@ -1,14 +1,10 @@
 
-const ELEMENTOS_DEMO = [
-  { nome: 'Chuva', emoji: '🌧️' },
-  { nome: 'Neve', emoji: '❄️' },
-  { nome: 'Vento', emoji: '🌬️' },
-  { nome: 'Trovoada', emoji: '⛈️' },
-  { nome: 'Nevoeiro', emoji: '🌫️' },
-  { nome: 'Calor', emoji: '☀️' },
-  { nome: 'Agitação marítima', emoji: '🌊' }
-];
+import ELEMENTOS_RESERVA from './dados/weather.json';
 
+// Indica a origem dos dados meteorológicos.
+export let fonteDados = 'a carregar';
+
+// Identifica o emoji correspondente a cada fenómeno meteorológico.
 function obterEmoji(fenomeno = '') {
   const texto = fenomeno.toLowerCase();
 
@@ -55,11 +51,22 @@ export async function carregarWeather() {
       }))
       .filter((elemento) => elemento.emoji !== null);
 
-    return elementos.length > 0 ? elementos : ELEMENTOS_DEMO;
+    // Se a API devolver fenómenos válidos, utiliza-os.
+    if (elementos.length > 0) {
+      fonteDados = 'API IPMA';
+      return elementos;
+    }
+
+    // Se a API não devolver fenómenos válidos, utiliza os dados de reserva.
+    fonteDados = 'JSON de reserva';
+    return ELEMENTOS_RESERVA;
 
   } catch (erro) {
     console.error('Erro a carregar weather:', erro);
-    return ELEMENTOS_DEMO;
+
+    // Se ocorrer um erro na API, utiliza os dados de reserva.
+    fonteDados = 'JSON de reserva';
+    return ELEMENTOS_RESERVA;
   }
 }
 
@@ -67,7 +74,6 @@ export async function carregarWeather() {
 function aleatorio(min, max) {
   return Math.random() * (max - min) + min;
 }
-
 
 export function criarWeather(elementos) {
 
@@ -113,7 +119,9 @@ export function criarWeather(elementos) {
 export function adicionarWeather(elementos, comprar) {
 
   // Escolhe aleatoriamente um fenómeno meteorológico.
-  const elemento = elementos[comprar];
+  const elemento = elementos[
+    Math.floor(Math.random() * elementos.length)
+  ];
 
   return {
     ...elemento,
@@ -147,7 +155,9 @@ export function adicionarWeather(elementos, comprar) {
 export function desenharWeather(ctx, elementos, largura, altura) {
 
   elementos.forEach((elemento) => {
-    if (!elemento.agarrado) { elemento.y += elemento.velocidade; }
+    if (!elemento.agarrado) {
+      elemento.y += elemento.velocidade;
+    }
 
     // Diferentes tipos de movimento.
     if (elemento.tipoMovimento === 0) {
@@ -163,7 +173,6 @@ export function desenharWeather(ctx, elementos, largura, altura) {
       // Cai na diagonal.
       elemento.x += elemento.movimentoLateral * 1.5;
     }
-
 
     // Desenha o elemento.
     ctx.save();
@@ -210,10 +219,13 @@ export function desenharWeather(ctx, elementos, largura, altura) {
       elemento.nome = novo.nome;
       elemento.emoji = novo.emoji;
     }*/
-    if (elemento.y > altura + elemento.tamanho) elemento.y = -Math.random() * 150
+
+    if (elemento.y > altura + elemento.tamanho) {
+      elemento.y = -Math.random() * 150;
+    }
 
     if (elemento.x >= largura || (elemento.x + elemento.tamanho) <= 0) {
-      elemento.movimentoLateral = -elemento.movimentoLateral
+      elemento.movimentoLateral = -elemento.movimentoLateral;
     }
 
   });

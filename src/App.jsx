@@ -15,7 +15,8 @@ import {
   carregarWeather,
   criarWeather,
   adicionarWeather,
-  desenharWeather
+  desenharWeather,
+  fonteDados
 } from './weather';
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
   const [quadrados, setQuadrados] = useState(false);
   const [musicando, setMusica] = useState(false);
   const [mao, setMao] = useState(false);
+  const [avisoFonte, setAvisoFonte] = useState('a carregar');
 
   const sqrs_arr = [
     // Lado esquerdo
@@ -104,22 +106,20 @@ function App() {
     let isDetecting = false;
 
     let cancelado = false;
+async function iniciarWeather() {
+  elementos = await carregarWeather();
 
-    async function iniciarWeather() {
-      elementos = await carregarWeather();
+  if (!cancelado) {
+    console.log('Weather carregado:', elementos);
 
-      if (!(elementos.length >= 0)) {
-        document.getAllElementById('erro_api_msg').style.display = 'flex';
-      }
+    weatherRef.current = criarWeather(elementos);
 
-      if (!cancelado) {
-        console.log('Weather carregado:', elementos);
-        weatherRef.current = criarWeather(elementos);
-        //console.log('ele ', weatherRef.current)
-      }
+    // Atualiza o aviso com a origem dos dados.
+    setAvisoFonte(fonteDados);
+  }
 
-      setCarregado(true);
-    }
+  setCarregado(true);
+}
 
     const runModels = async () => {
       try {
@@ -439,6 +439,13 @@ function App() {
             height: 480,
           }}
         />
+        <div className={`aviso-fonte ${avisoFonte === 'API IPMA' ? 'fonte-api' : 'fonte-json'}`}>
+  {avisoFonte === 'a carregar'
+    ? '⏳ A carregar dados...'
+    : avisoFonte === 'API IPMA'
+      ? '🌐 API IPMA'
+      : '⚠️ JSON de reserva'}
+</div>
 
         <div
           style={{

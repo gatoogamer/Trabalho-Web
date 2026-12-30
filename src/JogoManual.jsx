@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
-import { carregarWeather, criarWeather } from './weather';
+import { carregarWeather, criarWeather, fonteDados } from './weather';
 import { iniciarMusica, pararMusica } from './musica';
 import './JogoManual.css';
 
@@ -32,6 +32,7 @@ function JogoManual() {
   const [ativo, setAtivo] = useState(false);
   const [carregado, setCarregado] = useState(false);
   const [particulas, setParticulas] = useState([]);
+  const [avisoFonte, setAvisoFonte] = useState('a carregar');
 
 
   function criarParticulas(x, y) {
@@ -71,17 +72,19 @@ function JogoManual() {
   useEffect(() => {
     let cancelado = false;
 
-    async function iniciar() {
-      const dados = await carregarWeather();
+async function iniciar() {
+  const dados = await carregarWeather();
 
-      if (cancelado) return;
+  if (cancelado) return;
 
-      dadosWeatherRef.current = dados;
+  dadosWeatherRef.current = dados;
 
-      criarPecas();
+  criarPecas();
 
-      setCarregado(true);
-    }
+  setAvisoFonte(fonteDados);
+
+  setCarregado(true);
+}
 
     iniciar();
 
@@ -412,6 +415,13 @@ function JogoManual() {
       >
         Voltar
       </button>
+      <div className={`aviso-fonte ${avisoFonte === 'API IPMA' ? 'fonte-api' : 'fonte-json'}`}>
+  {avisoFonte === 'a carregar'
+    ? '⏳ A carregar dados...'
+    : avisoFonte === 'API IPMA'
+      ? '🌐 API IPMA'
+      : '⚠️ JSON de reserva'}
+</div>
 
     </div>
   );
