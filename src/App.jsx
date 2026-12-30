@@ -14,6 +14,7 @@ import { iniciarMusica, pararMusica } from './musica';
 import {
   carregarWeather,
   criarWeather,
+  adicionarWeather,
   desenharWeather
 } from './weather';
 
@@ -94,6 +95,8 @@ function App() {
     });
   };
 
+  let elementos;
+
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
     let intervalId;
@@ -103,7 +106,7 @@ function App() {
     let cancelado = false;
 
     async function iniciarWeather() {
-      const elementos = await carregarWeather();
+      elementos = await carregarWeather();
 
       if (!(elementos.length >= 0)) {
         document.getAllElementById('erro_api_msg').style.display = 'flex';
@@ -348,12 +351,13 @@ function App() {
             ) {
               setScore(p => p + 10);
 
+              weatherRef.current.push(adicionarWeather(elementos, weatherRef.current.length));
+
               // Criar partículas no centro da caixa quando acerta
               criarParticulas(
                 sqr_wet.x + 50,
                 sqr_wet.y + 50
               );
-
               element.agarrado = false;
               element.y = videoHeight + element.tamanho;
             }
@@ -457,7 +461,7 @@ function App() {
           <button className='btns'
             id='guardar'
             onClick={guardar}
-            >
+          >
             Guardar
           </button>
         </div>

@@ -68,10 +68,11 @@ function aleatorio(min, max) {
   return Math.random() * (max - min) + min;
 }
 
+
 export function criarWeather(elementos) {
 
-  // Cria entre 3 e 9 elementos no jogo.
-  const quantidade = Math.floor(aleatorio(3, 9));
+  // Cria entre 5 e 15 elementos no jogo.
+  const quantidade = Math.floor(aleatorio(5, 16));
 
   return Array.from({ length: quantidade }, () => {
     // Escolhe aleatoriamente um fenómeno meteorológico.
@@ -106,6 +107,40 @@ export function criarWeather(elementos) {
       agarrado: false
     };
   });
+
+}
+
+export function adicionarWeather(elementos, comprar) {
+
+  // Escolhe aleatoriamente um fenómeno meteorológico.
+  const elemento = elementos[comprar];
+
+  return {
+    ...elemento,
+
+    // Posição aleatória.
+    x: aleatorio(123, 500),
+    y: -Math.random() * 150,
+
+    // Velocidade diferente para cada elemento.
+    velocidade: aleatorio(1, 5),
+
+    // Tamanhos diferentes.
+    tamanho: aleatorio(20, 55),
+
+    // Movimento lateral aleatório.
+    movimentoLateral: aleatorio(-2, 2),
+
+    // Oscilação.
+    oscilacao: aleatorio(0, Math.PI * 2),
+    intensidade: aleatorio(0.5, 2),
+
+    // Cada elemento tem uma trajetória diferente.
+    tipoMovimento: Math.floor(aleatorio(0, 3)),
+
+    // Começa sem estar agarrado
+    agarrado: false
+  };
 
 }
 
