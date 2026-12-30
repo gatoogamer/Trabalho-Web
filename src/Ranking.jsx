@@ -53,6 +53,49 @@ export default function Ranking() {
         (a, b) => b.pontos - a.pontos
     );
 
+    const exportarPDF = () => {
+        const dados = JSON.parse(localStorage.getItem('jogadores')) || [];
+        const janela = window.open('', '_blank');
+        if (!janela) return; // pop-up blocked
+
+        const doc = janela.document;
+        doc.title = 'ranking';
+
+        const titulo = doc.createElement('h2');
+        titulo.textContent = 'Ranking de Jogadores';
+
+        const tabela = doc.createElement('table');
+        tabela.border = '1';
+        tabela.cellPadding = '6';
+        tabela.style.borderCollapse = 'collapse';
+        tabela.style.width = '100%';
+
+        const linhas = [
+            ['#', 'Nome', 'Pontos', 'Modo', 'Data'],
+            ...dados
+                .sort((a, b) => b.pontos - a.pontos)
+                .map((j, i) => [
+                    i + 1,
+                    j.nome,
+                    j.pontos,
+                    j.modo,
+                    typeof j.data === 'number'
+                        ? new Date(j.data).toLocaleDateString('pt-PT')
+                        : j.data,
+                ]),
+        ];
+
+        linhas.forEach((linha) => {
+            const tr = tabela.insertRow();
+            linha.forEach((valor) => {
+                tr.insertCell().textContent = valor;
+            });
+        });
+
+        doc.body.append(titulo, tabela);
+        janela.print();
+    };
+
     return (
         <div className="ranking-container">
 
@@ -126,6 +169,11 @@ export default function Ranking() {
                 </button>
 
             </form>
+
+            <button className='export' 
+            onClick={exportarPDF}>
+                Exportar resultados
+            </button>
 
         </div>
     );

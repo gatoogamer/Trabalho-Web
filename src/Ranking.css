@@ -113,6 +113,17 @@
     background-color: #1d4ed8;
 }
 
+.export {
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    padding: 12px 25px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
 /* Adaptação a telemóveis */
 @media (max-width: 600px) {
     .ranking-container {
