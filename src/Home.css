@@ -1,0 +1,225 @@
+
+/* Fundo geral */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #252525;
+    color: #f1f1f1;
+}
+
+/* Barra de navegação */
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    box-sizing: border-box;
+    padding: 12px 5%;
+    background: #183653;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-logo {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar-links a:hover {
+    color: #80d8ff;
+    transform: translateY(-2px);
+}
+
+/* Botão da música */
+.botao-musica {
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    background: #2874a6;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.botao-musica:hover {
+    background: #3498db;
+    transform: scale(1.05);
+}
+
+/* Conteúdo da Home */
+.home-container {
+    width: 90%;
+    max-width: 950px;
+    margin: 40px auto;
+}
+
+/* Apresentação */
+.home-hero {
+    text-align: center;
+    padding: 45px 20px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #2471a3, #154360);
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.home-icon {
+    font-size: 55px;
+}
+
+.home-hero h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.home-subtitle {
+    font-size: 17px;
+    color: #e2f3ff;
+    line-height: 1.6;
+}
+
+/* Cartões */
+.home-card {
+    background: #383838;
+    color: #f1f1f1;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    border-left: 6px solid #3498db;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    transition: 0.3s;
+}
+
+.home-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.home-card h2 {
+    color: #75c8ff;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.home-card p {
+    line-height: 1.7;
+    color: #d0d0d0;
+}
+
+/* Dica da câmara */
+.home-tip {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 15px;
+    background: #494949;
+    border-radius: 10px;
+}
+
+.home-tip span {
+    font-size: 28px;
+}
+
+.home-tip p {
+    margin: 0;
+    color: #e0e0e0;
+}
+
+/* Lista de regras */
+.home-list {
+    padding-left: 25px;
+    line-height: 2;
+    color: #d0d0d0;
+}
+
+/* Pontuação */
+.home-score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #494949;
+    border-radius: 10px;
+    color: #f1f1f1;
+}
+
+.home-score strong {
+    color: #55df91;
+    font-size: 20px;
+}
+
+/* Cartão final */
+.home-final {
+    border-left-color: #f1c40f;
+    background: #383838;
+}
+
+/* Adaptação a telemóveis */
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .navbar-links {
+        gap: 15px;
+    }
+
+    .navbar-links a {
+        font-size: 14px;
+    }
+
+    .home-container {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    .home-hero {
+        padding: 30px 15px;
+    }
+
+    .home-hero h1 {
+        font-size: 28px;
+    }
+
+    .home-card {
+        padding: 20px;
+    }
+
+    .home-score {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-tip {
+        align-items: flex-start;
+    }
+}
