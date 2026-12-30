@@ -342,7 +342,9 @@ function App() {
             element.x = ponto.x - size / 2;
             element.y = ponto.y - size / 2;
 
-            const sqr_wet = sqrs_arr.find(s => s.emoji === element.emoji);
+            const sqr_wet = [...sqrs_arr, ...mar].find(
+  s => s.emoji === element.emoji
+);
 
             if (
               sqr_wet &&
