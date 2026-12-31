@@ -35,8 +35,9 @@ Os elementos apresentados no jogo são selecionados com base em informação met
 1. Aceder ao modo Câmara através do menu do jogo.
 2. Posicionar-se em frente à câmara, garantindo que as mãos e a cara estão visíveis.
 3. Utilizar o dedo indicador para agarrar os elementos meteorológicos que aparecem no ecrã.
-4. Arrastar cada elemento para a zona correspondente.
-5. Tentar obter a maior pontuação possível antes de o tempo terminar.
+4. usar a cara para movimentar a caixa correspondente ao elemento agitação maritima.
+5. Arrastar cada elemento para a zona correspondente.
+6. Tentar obter a maior pontuação possível antes de o tempo terminar.
 
 A deteção das mãos é realizada através do modelo Handpose e a deteção da cara através do BlazeFace, utilizando TensorFlow.js.
 
