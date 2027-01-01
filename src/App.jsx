@@ -24,8 +24,10 @@ function App() {
 
   const webcamRef = useRef(null);// Referências para a webcam e o canvas
   const canvasRef = useRef(null);// Referência para o canvas onde será desenhado o jogo
+  const elementosRef = useRef(null);//Referencia ao array de metereologia
   const weatherRef = useRef([]);// Referência dos elementos meteorológicos
   const particulasRef = useRef([]);// Referência para as partículas
+
 
   const [score, setScore] = useState(0);//pontuação
   const [segundos, setSegundos] = useState(60);//timer
@@ -97,8 +99,6 @@ function App() {
     });
   };
 
-  let elementos;
-
   // Carregar os modelos de inteligência artificial
   useEffect(() => {
     let intervalId;
@@ -106,20 +106,20 @@ function App() {
     let isDetecting = false;
 
     let cancelado = false;
-async function iniciarWeather() {
-  elementos = await carregarWeather();
+    async function iniciarWeather() {
+      elementosRef.current = await carregarWeather();
 
-  if (!cancelado) {
-    console.log('Weather carregado:', elementos);
+      if (!cancelado) {
+        console.log('Weather carregado:', elementosRef.current);
 
-    weatherRef.current = criarWeather(elementos);
+        weatherRef.current = criarWeather(elementosRef.current);
 
-    // Atualiza o aviso com a origem dos dados.
-    setAvisoFonte(fonteDados);
-  }
+        // Atualiza o aviso com a origem dos dados.
+        setAvisoFonte(fonteDados);
+      }
 
-  setCarregado(true);
-}
+      setCarregado(true);
+    }
 
     const runModels = async () => {
       try {
@@ -166,47 +166,41 @@ async function iniciarWeather() {
     };
   }, []);
 
+  // countdown
   useEffect(() => {
     if (!timer_ativo) return;
 
+    if (!musicando) {
+      iniciarMusica();
+      setMusica(true);
+    }
+
     const intervalo = setInterval(() => {
-      setSegundos(s => {
-        if (s <= 1) {
-          setTimerAtivo(false);
-          //pararMusica();
-          return 0;
-        }
-
-        return s - 1;
-      });
+      setSegundos(s => Math.max(s - 1, 0));
     }, 1000);
-
-    if (segundos == 0) {
-      clearInterval(intervalo);
-      setTimerAtivo(false);
-      weatherRef.current = [];
-      document.getElementById('reiniciar').style.display = 'inline-block';
-      document.getElementById('guardar').style.display = 'inline-block';
-      localStorage.setItem("Score", score);
-      localStorage.setItem("Modo", "Camara");
-      pararMusica()
-    }
-
-    if (segundos >= 1) {
-      if (!musicando) {
-        iniciarMusica();
-        setMusica(true);
-      }
-    }
 
     return () => clearInterval(intervalo);
   }, [timer_ativo]);
+
+  // end of game
+  useEffect(() => {
+    if (segundos !== 0) return;
+
+    setTimerAtivo(false);
+    setMusica(false);
+    pararMusica();
+    weatherRef.current = [];
+    document.getElementById('reiniciar').style.display = 'inline-block';
+    document.getElementById('guardar').style.display = 'inline-block';
+    localStorage.setItem("Score", score);
+    localStorage.setItem("Modo", "Camara");
+  }, [segundos]);
 
   // Reiniciar o temporizador
   const reiniciar = () => {
     setScore(0);
     setSegundos(60);
-
+    weatherRef.current = criarWeather(elementosRef.current);
     particulasRef.current = [];
     setTimerAtivo(true);
     iniciarMusica();
@@ -343,8 +337,8 @@ async function iniciarWeather() {
             element.y = ponto.y - size / 2;
 
             const sqr_wet = [...sqrs_arr, ...mar].find(
-  s => s.emoji === element.emoji
-);
+              s => s.emoji === element.emoji
+            );
 
             if (
               sqr_wet &&
@@ -440,12 +434,12 @@ async function iniciarWeather() {
           }}
         />
         <div className={`aviso-fonte ${avisoFonte === 'API IPMA' ? 'fonte-api' : 'fonte-json'}`}>
-  {avisoFonte === 'a carregar'
-    ? '⏳ A carregar dados...'
-    : avisoFonte === 'API IPMA'
-      ? '🌐 API IPMA'
-      : '⚠️ JSON de reserva'}
-</div>
+          {avisoFonte === 'a carregar'
+            ? '⏳ A carregar dados...'
+            : avisoFonte === 'API IPMA'
+              ? '🌐 API IPMA'
+              : '⚠️ JSON de reserva'}
+        </div>
 
         <div
           style={{
@@ -463,8 +457,9 @@ async function iniciarWeather() {
           </h2>
           <button className='btns'
             id='reiniciar'
-            // onClick={reiniciar}>
-            onClick={() => window.location.reload()}>
+            onClick={reiniciar}
+          //onClick={() => window.location.reload()}
+          >
             Reiniciar
           </button>
           <button className='btns'
